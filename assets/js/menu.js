@@ -39,13 +39,13 @@ function menuLoop() {
   oMenuPlayButton.pressed = detectMouse(nMousePosX, nMousePosY, oMenuPlayButton);
   if (!oMenuPlayButton.pressed) {
     buttonStyle1(oMenuPlayButton.x, oMenuPlayButton.y, oMenuPlayButton.width, oMenuPlayButton.height, oMenuPlayButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = "bold 50px " + sSansSerif;
     oContext.fillText(oTrans.menuPlay, oMenuPlayButton.x + oMenuPlayButton.width / 2, oMenuPlayButton.y + 65);
   } else {
     buttonStyle2(oMenuPlayButton.x, oMenuPlayButton.y, oMenuPlayButton.width, oMenuPlayButton.height, oMenuPlayButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = "bold 50px " + sSansSerif;
     oContext.fillText(oTrans.menuPlay, oMenuPlayButton.x + oMenuPlayButton.width / 2, oMenuPlayButton.y + 65 + oMenuPlayButton.scale / 10);
@@ -55,13 +55,13 @@ function menuLoop() {
   oMenuSettingButton.pressed = detectMouse(nMousePosX, nMousePosY, oMenuSettingButton);
   if (!oMenuSettingButton.pressed) {
     buttonStyle1(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = "bold 50px " + sSansSerif;
     oContext.fillText(oTrans.menuSetting, oMenuSettingButton.x + oMenuSettingButton.width / 2, oMenuSettingButton.y + 65);
   } else {
     buttonStyle2(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = "bold 50px " + sSansSerif;
     oContext.fillText(
@@ -75,13 +75,13 @@ function menuLoop() {
   oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oCreditButton);
   if (!oCreditButton.pressed) {
     buttonStyle1(oCreditButton.x, oCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = "bold 25px " + sSansSerif;
     oContext.fillText(oTrans.credit, oCreditButton.x + oCreditButton.width / 2 + 2, oCreditButton.y + 37);
   } else {
     buttonStyle2(oCreditButton.x, oCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = "bold 25px " + sSansSerif;
     oContext.fillText(oTrans.credit, oCreditButton.x + oCreditButton.width / 2 + 2, oCreditButton.y + 37 + oCreditButton.scale / 10);
@@ -101,13 +101,13 @@ function menuLoop() {
   oTransButton.pressed = detectMouse(nMousePosX, nMousePosY, oTransButton);
   if (!oTransButton.pressed) {
     buttonStyle1(oTransButton.x, oTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = "bold 25px " + sSansSerif;
     oContext.fillText(oTrans.lang, oTransButton.x + oTransButton.width / 2 + 2, oTransButton.y + 37);
   } else {
     buttonStyle2(oTransButton.x, oTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
     oContext.textAlign = "center";
     oContext.font = `bold 25px ${sSansSerif}`;
     oContext.fillText(oTrans.lang, oTransButton.x + oTransButton.width / 2 + 2, oTransButton.y + 37 + oTransButton.scale / 10);
@@ -115,7 +115,7 @@ function menuLoop() {
 
   // Title
   oContext.textAlign = "right";
-  oContext.fillStyle = "#3fe4d6";
+  oContext.fillStyle = sTimeeColor3;
   oContext.font = "bold 90px " + sSansSerif;
   oContext.fillText("Timergia", oCanvas.width - 50, 210);
   oContext.fillText("Casino", oCanvas.width - 50, 290);

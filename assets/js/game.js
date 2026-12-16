@@ -1,11 +1,13 @@
-//-----------//
-// VARIABLES //
-//-----------//
-
-// GAME VARIABLE
+//------------------//
+// VARIABLES DE JEU //
+//------------------//
 nEnergy = 0;
 
 // ÉLÉMENTS D'INTERFACE
+
+//----------------------//
+// ÉLÉMENTS D'INTERFACE //
+//----------------------//
 let oGameUI = new Image();
 oGameUI.src = "./assets/img/game_ui.webp";
 
@@ -214,6 +216,8 @@ let oGameGenerator = {
 oGameGenerator.imageHover.src = oGameGenerator.srcHover;
 oGameGenerator.image.src = oGameGenerator.src;
 
+//------------------------------------------------------------------------------//
+
 //---------------//
 // BOUCLE DE JEU //
 //---------------//
@@ -246,7 +250,7 @@ function gameDisplay() {
 
   let sShownEnergy = formatBigNumber(nEnergy);
   oContext.font = `25px ${sSegment}`;
-  oContext.fillStyle = "#592190";
+  oContext.fillStyle = sTimeeColor2;
   oContext.textAlign = "right";
   oContext.fillText(sShownEnergy, 883, 38);
 }

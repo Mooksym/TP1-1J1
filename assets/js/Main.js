@@ -1,7 +1,7 @@
 const oCanvas = document.getElementById("canvas");
 const oContext = oCanvas.getContext("2d");
 
-let sGameStatus = "menu"; // menu, game, gameMenu, settings
+let sGameStatus = "menu"; // menu, game, inventory, gameMenu, settings
 let sPageSource; // "menu", "game"
 
 let nMousePosX;
@@ -17,8 +17,17 @@ let bPointer = false;
 let lang = "fr"; // fr, en, ru
 let oTrans = loadTranslations(lang);
 
-let sSansSerif = "'Kenney Future', 'Arial', sans-serif";
-let sSegment = "'Segments', monospace";
+// Constantes pour les polices de caractères
+const sSansSerif = "'Kenney Future', 'Arial', sans-serif";
+const sSegment = "'Segments', monospace";
+
+// Constantes pour les couleurs
+const sScreenColor1 = "#aeb6df";
+const sScreenColor2 = "#848dd3";
+const sScreenColor3 = "#d38484";
+const sTimeeColor1 = "#892be4";
+const sTimeeColor2 = "#551b8c";
+const sTimeeColor3 = "#3fe4d6";
 
 let oCreditButton = {
   width: 160,
@@ -198,6 +207,8 @@ aButtonStyle2ol[8].image.src = aButtonStyle2ol[8].src;
 let oGameBg = new Image();
 oGameBg.src = "./assets/img/game_bg.webp";
 
+//------------------------------------------------------------------------------//
+
 window.addEventListener("load", init);
 
 function init() {
@@ -226,6 +237,9 @@ function globalLoop() {
       break;
     case "game":
       gameLoop();
+      break;
+    case "inventory":
+      inventoryLoop();
       break;
     case "gameMenu":
       gameMenuLoop();
@@ -273,6 +287,9 @@ function onClick() {
     case "game":
       gameOnClick();
       break;
+    case "inventory":
+      inventoryOnClick();
+      break;
     case "gameMenu":
       gameMenuOnClick();
       break;
@@ -292,6 +309,9 @@ function onKeyUp(event) {
       break;
     case "game":
       gameOnKeyUp(event);
+      break;
+    case "game":
+      inventoryOnKeyUp(event);
       break;
     case "gameMenu":
       gameMenuOnKeyUp(event);

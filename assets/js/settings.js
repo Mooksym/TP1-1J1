@@ -49,11 +49,11 @@ function settingsLoop() {
 
   oContext.font = "90px " + sSansSerif;
   oContext.textAlign = "left";
-  oContext.fillStyle = "#3fe4d6";
+  oContext.fillStyle = sTimeeColor3;
   oContext.fillText(`${oTrans.menuSetting}`, 50, 150);
 
   oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = "#aeb6df";
+  oContext.fillStyle = sScreenColor1;
   oContext.fillText(`${oTrans.paramMusic}`, 50, 220);
   oContext.fillText(`${oTrans.paramSound}`, 50, 270);
 
@@ -62,16 +62,16 @@ function settingsLoop() {
 }
 
 function paramDrawMusic() {
-  oContext.fillStyle = "#551b8c";
+  oContext.fillStyle = sTimeeColor2;
   oContext.fillRect(oParamMusicSlider.x, oParamMusicSlider.y, oParamMusicSlider.width, oParamMusicSlider.height);
 
   let bHover = detectMouse(nMousePosX, nMousePosY, oParamMusicSlider.slider);
   if (bHover || oParamMusicSlider.slider.selected) {
-    oContext.fillStyle = "#848dd3";
+    oContext.fillStyle = sScreenColor1;
   } else {
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
   }
-  oContext.strokeStyle = "#892be4";
+  oContext.strokeStyle = sTimeeColor1;
   oContext.lineWidth = 4;
   oContext.beginPath();
   oContext.moveTo(oParamMusicSlider.slider.x + 20, oParamMusicSlider.slider.y);
@@ -83,22 +83,22 @@ function paramDrawMusic() {
   oContext.stroke();
 
   oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = "#aeb6df";
+  oContext.fillStyle = sScreenColor1;
   oContext.textAlign = "right";
   oContext.fillText(`${nMusicVolume * 100}%`, 810, 220);
 }
 
 function paramDrawSound() {
-  oContext.fillStyle = "#551b8c";
+  oContext.fillStyle = sTimeeColor2;
   oContext.fillRect(oParamSoundSlider.x, oParamSoundSlider.y, oParamSoundSlider.width, oParamSoundSlider.height);
 
   let bHover = detectMouse(nMousePosX, nMousePosY, oParamSoundSlider.slider);
   if (bHover || oParamSoundSlider.slider.selected) {
-    oContext.fillStyle = "#848dd3";
+    oContext.fillStyle = sScreenColor2;
   } else {
-    oContext.fillStyle = "#aeb6df";
+    oContext.fillStyle = sScreenColor1;
   }
-  oContext.strokeStyle = "#892be4";
+  oContext.strokeStyle = sTimeeColor1;
   oContext.lineWidth = 4;
   oContext.beginPath();
   oContext.moveTo(oParamSoundSlider.slider.x + 20, oParamSoundSlider.slider.y);
@@ -110,7 +110,7 @@ function paramDrawSound() {
   oContext.stroke();
 
   oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = "#aeb6df";
+  oContext.fillStyle = sScreenColor1;
   oContext.textAlign = "right";
   oContext.fillText(`${nSoundVolume * 100}%`, 810, 270);
 }

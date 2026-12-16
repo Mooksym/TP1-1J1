@@ -3,11 +3,11 @@ function creditsLoop() {
 
   oContext.font = "90px " + sSansSerif;
   oContext.textAlign = "left";
-  oContext.fillStyle = "#3fe4d6";
+  oContext.fillStyle = sTimeeColor3;
   oContext.fillText(`${oTrans.credit}`, 50, 150);
 
   oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = "#aeb6df";
+  oContext.fillStyle = sScreenColor1;
   oContext.fillText(`${oTrans.coder}`, 50, 200);
   oContext.fillText(`${oTrans.asseter}`, 50, 235);
   oContext.fillText(`${oTrans.mather}`, 50, 270);
