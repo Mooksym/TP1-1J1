@@ -310,7 +310,7 @@ function onKeyUp(event) {
     case "game":
       gameOnKeyUp(event);
       break;
-    case "game":
+    case "inventory":
       inventoryOnKeyUp(event);
       break;
     case "gameMenu":

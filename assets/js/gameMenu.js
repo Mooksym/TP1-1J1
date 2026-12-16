@@ -44,7 +44,7 @@ function gameMenuLoop() {
 }
 
 function gameMenuDisplay() {
-  // DARKEN BACKGROUND
+  // Assombri l'arrière plan
   ctx.fillStyle = "#00000082";
   ctx.fillRect(0, 0, oCanvas.width, oCanvas.height);
 
