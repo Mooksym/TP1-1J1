@@ -1,19 +1,19 @@
 function creditsLoop() {
-  oContext.drawImage(oGameBg, 0, 0);
+  ctx.drawImage(oGameBg, 0, 0);
 
-  oContext.font = "90px " + sSansSerif;
-  oContext.textAlign = "left";
-  oContext.fillStyle = sTimeeColor3;
-  oContext.fillText(`${oTrans.credit}`, 50, 150);
+  ctx.font = "90px " + sSansSerif;
+  ctx.textAlign = "left";
+  ctx.fillStyle = sTimeeColor3;
+  ctx.fillText(`${oTrans.credit}`, 50, 150);
 
-  oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = sScreenColor1;
-  oContext.fillText(`${oTrans.coder}`, 50, 200);
-  oContext.fillText(`${oTrans.asseter}`, 50, 235);
-  oContext.fillText(`${oTrans.mather}`, 50, 270);
-  oContext.fillText(`${oTrans.translator}`, 50, 305);
-  oContext.fillText(`${oTrans.translator1}`, 75, 330);
-  oContext.fillText(`${oTrans.translator2}`, 75, 355);
+  ctx.font = "20px " + sSansSerif;
+  ctx.fillStyle = sScreenColor1;
+  ctx.fillText(`${oTrans.coder}`, 50, 200);
+  ctx.fillText(`${oTrans.asseter}`, 50, 235);
+  ctx.fillText(`${oTrans.mather}`, 50, 270);
+  ctx.fillText(`${oTrans.translator}`, 50, 305);
+  ctx.fillText(`${oTrans.translator1}`, 75, 330);
+  ctx.fillText(`${oTrans.translator2}`, 75, 355);
 
   drawGameMenuX();
 }

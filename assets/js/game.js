@@ -227,7 +227,7 @@ function gameLoop() {
 }
 
 function gameDisplay() {
-  oContext.drawImage(oGameBg, 0, 0);
+  ctx.drawImage(oGameBg, 0, 0);
 
   // AFFICHER CABLES
   drawCable(oCable1);
@@ -242,22 +242,22 @@ function gameDisplay() {
 
   drawGameMenuBar();
 
-  oContext.drawImage(oGameUI, 0, 0);
+  ctx.drawImage(oGameUI, 0, 0);
 
   gameDrawRedButton();
 
   gameDrawLightning();
 
   let sShownEnergy = formatBigNumber(nEnergy);
-  oContext.font = `25px ${sSegment}`;
-  oContext.fillStyle = sTimeeColor2;
-  oContext.textAlign = "right";
-  oContext.fillText(sShownEnergy, 883, 38);
+  ctx.font = `25px ${sSegment}`;
+  ctx.fillStyle = sTimeeColor2;
+  ctx.textAlign = "right";
+  ctx.fillText(sShownEnergy, 883, 38);
 }
 
 function drawCable(data) {
   if (data.visible) {
-    oContext.drawImage(data.image, data.x, data.y, data.width, data.height);
+    ctx.drawImage(data.image, data.x, data.y, data.width, data.height);
   }
 }
 
@@ -272,7 +272,7 @@ function gameDrawTimeeDisplay() {
       oImageDrawn = oGameTimeeDisplay.image;
     }
 
-    oContext.drawImage(
+    ctx.drawImage(
       oImageDrawn,
       oGameTimeeDisplay.pos[i].imageX,
       oGameTimeeDisplay.pos[i].imageY,
@@ -293,7 +293,7 @@ function gameDrawTimeeInfoDisplay() {
       oImageDrawn = oGameTimeeInfoDisplay.image;
     }
 
-    oContext.drawImage(
+    ctx.drawImage(
       oImageDrawn,
       oGameTimeeInfoDisplay.pos[i].x,
       oGameTimeeInfoDisplay.pos[i].y,
@@ -304,7 +304,7 @@ function gameDrawTimeeInfoDisplay() {
 }
 
 function gameDrawEnergyDisplay() {
-  oContext.drawImage(oGameEnergyDisplay.image, oGameEnergyDisplay.x, oGameEnergyDisplay.y, oGameEnergyDisplay.width, oGameEnergyDisplay.height);
+  ctx.drawImage(oGameEnergyDisplay.image, oGameEnergyDisplay.x, oGameEnergyDisplay.y, oGameEnergyDisplay.width, oGameEnergyDisplay.height);
 }
 
 function gameDrawGeneratorDisplay() {
@@ -317,7 +317,7 @@ function gameDrawGeneratorDisplay() {
     oImageDrawn = oGameGenerator.image;
   }
 
-  oContext.drawImage(oImageDrawn, oGameGenerator.imageX, oGameGenerator.imageY, oGameGenerator.imageWidth, oGameGenerator.imageHeight);
+  ctx.drawImage(oImageDrawn, oGameGenerator.imageX, oGameGenerator.imageY, oGameGenerator.imageWidth, oGameGenerator.imageHeight);
 }
 
 function drawGameMenuBar() {
@@ -329,9 +329,9 @@ function drawGameMenuBar() {
   // Opérateur ternaire =­­> (condition) ? if true : else false
 
   if (bHover) {
-    oContext.drawImage(oGameMenuMenuBar.imagePressed, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+    ctx.drawImage(oGameMenuMenuBar.imagePressed, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
   } else {
-    oContext.drawImage(oGameMenuMenuBar.image, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+    ctx.drawImage(oGameMenuMenuBar.image, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
   }
 }
 
@@ -339,23 +339,23 @@ function gameDrawRedButton() {
   let bHover = sGameStatus != "gameStatus" ? detectMouse(nMousePosX, nMousePosY, oRedButton) : false;
 
   if (bHover) {
-    oContext.drawImage(oRedButton.imagePressed, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
+    ctx.drawImage(oRedButton.imagePressed, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
   } else {
-    oContext.drawImage(oRedButton.image, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
+    ctx.drawImage(oRedButton.image, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
   }
 }
 
 function gameDrawLightning() {
   for (let i = 0; i < oLightnings.lightnings.length; i++) {
-    oContext.globalAlpha = oLightnings.lightnings[i].life / 60;
-    oContext.drawImage(
+    ctx.globalAlpha = oLightnings.lightnings[i].life / 60;
+    ctx.drawImage(
       oLightnings.image,
       oLightnings.lightnings[i].x,
       oLightnings.lightnings[i].y,
       oLightnings.lightnings[i].width,
       oLightnings.lightnings[i].height,
     );
-    oContext.globalAlpha = 1;
+    ctx.globalAlpha = 1;
 
     oLightnings.lightnings[i].y--;
 

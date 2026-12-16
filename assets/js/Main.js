@@ -1,5 +1,5 @@
 const oCanvas = document.getElementById("canvas");
-const oContext = oCanvas.getContext("2d");
+const ctx = oCanvas.getContext("2d");
 
 let sGameStatus = "menu"; // menu, game, inventory, gameMenu, settings
 let sPageSource; // "menu", "game"
@@ -358,37 +358,37 @@ function onMouseUp() {
 }
 
 function buttonStyle1(x, y, width, height, scale) {
-  oContext.drawImage(aButtonStyle1[0].image, x, y, scale, scale);
-  oContext.drawImage(aButtonStyle1[1].image, x + scale, y, width - 2 * scale, scale);
-  oContext.drawImage(aButtonStyle1[2].image, x + width - scale, y, scale, scale);
-  oContext.drawImage(aButtonStyle1[3].image, x, y + scale, scale, height - scale * 2);
-  oContext.drawImage(aButtonStyle1[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
-  oContext.drawImage(aButtonStyle1[5].image, x + width - scale, y + scale, scale, height - scale * 2);
-  oContext.drawImage(aButtonStyle1[6].image, x, y + height - scale, scale, scale);
-  oContext.drawImage(aButtonStyle1[7].image, x + scale, y + height - scale, width - scale * 2, scale);
-  oContext.drawImage(aButtonStyle1[8].image, x + width - scale, y + height - scale, scale, scale);
+  ctx.drawImage(aButtonStyle1[0].image, x, y, scale, scale);
+  ctx.drawImage(aButtonStyle1[1].image, x + scale, y, width - 2 * scale, scale);
+  ctx.drawImage(aButtonStyle1[2].image, x + width - scale, y, scale, scale);
+  ctx.drawImage(aButtonStyle1[3].image, x, y + scale, scale, height - scale * 2);
+  ctx.drawImage(aButtonStyle1[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
+  ctx.drawImage(aButtonStyle1[5].image, x + width - scale, y + scale, scale, height - scale * 2);
+  ctx.drawImage(aButtonStyle1[6].image, x, y + height - scale, scale, scale);
+  ctx.drawImage(aButtonStyle1[7].image, x + scale, y + height - scale, width - scale * 2, scale);
+  ctx.drawImage(aButtonStyle1[8].image, x + width - scale, y + height - scale, scale, scale);
 }
 function buttonStyle2(x, y, width, height, scale) {
   y = y + scale / 10;
-  oContext.drawImage(aButtonStyle2ol[0].image, x - scale / 10, y - scale / 10, scale + scale / 10, scale + scale / 10);
-  oContext.drawImage(aButtonStyle2ol[1].image, x + scale, y - scale / 10, width - scale * 2, scale + scale / 10);
-  oContext.drawImage(aButtonStyle2ol[2].image, x + width - scale, y - scale / 10, scale + scale / 10, scale + scale / 10);
-  oContext.drawImage(aButtonStyle2ol[3].image, x - scale / 10, y + scale, scale + scale / 10, height - scale * 2);
-  oContext.drawImage(aButtonStyle2ol[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
-  oContext.drawImage(aButtonStyle2ol[5].image, x + width - scale, y + scale, scale + scale / 10, height - scale * 2);
-  oContext.drawImage(aButtonStyle2ol[6].image, x - scale / 10, y + height - scale, scale + scale / 10, scale + scale / 10);
-  oContext.drawImage(aButtonStyle2ol[7].image, x + scale, y + height - scale, width - scale * 2, scale + scale / 10);
-  oContext.drawImage(aButtonStyle2ol[8].image, x + width - scale, y + height - scale, scale + scale / 10, scale + scale / 10);
+  ctx.drawImage(aButtonStyle2ol[0].image, x - scale / 10, y - scale / 10, scale + scale / 10, scale + scale / 10);
+  ctx.drawImage(aButtonStyle2ol[1].image, x + scale, y - scale / 10, width - scale * 2, scale + scale / 10);
+  ctx.drawImage(aButtonStyle2ol[2].image, x + width - scale, y - scale / 10, scale + scale / 10, scale + scale / 10);
+  ctx.drawImage(aButtonStyle2ol[3].image, x - scale / 10, y + scale, scale + scale / 10, height - scale * 2);
+  ctx.drawImage(aButtonStyle2ol[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
+  ctx.drawImage(aButtonStyle2ol[5].image, x + width - scale, y + scale, scale + scale / 10, height - scale * 2);
+  ctx.drawImage(aButtonStyle2ol[6].image, x - scale / 10, y + height - scale, scale + scale / 10, scale + scale / 10);
+  ctx.drawImage(aButtonStyle2ol[7].image, x + scale, y + height - scale, width - scale * 2, scale + scale / 10);
+  ctx.drawImage(aButtonStyle2ol[8].image, x + width - scale, y + height - scale, scale + scale / 10, scale + scale / 10);
 
-  oContext.drawImage(aButtonStyle2[0].image, x, y, scale, scale);
-  oContext.drawImage(aButtonStyle2[1].image, x + scale, y, width - scale * 2, scale);
-  oContext.drawImage(aButtonStyle2[2].image, x + width - scale, y, scale, scale);
-  oContext.drawImage(aButtonStyle2[3].image, x, y + scale, scale, height - scale * 2);
-  oContext.drawImage(aButtonStyle2[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
-  oContext.drawImage(aButtonStyle2[5].image, x + width - scale, y + scale, scale, height - scale * 2);
-  oContext.drawImage(aButtonStyle2[6].image, x, y + height - scale, scale, scale);
-  oContext.drawImage(aButtonStyle2[7].image, x + scale, y + height - scale, width - scale * 2, scale);
-  oContext.drawImage(aButtonStyle2[8].image, x + width - scale, y + height - scale, scale, scale);
+  ctx.drawImage(aButtonStyle2[0].image, x, y, scale, scale);
+  ctx.drawImage(aButtonStyle2[1].image, x + scale, y, width - scale * 2, scale);
+  ctx.drawImage(aButtonStyle2[2].image, x + width - scale, y, scale, scale);
+  ctx.drawImage(aButtonStyle2[3].image, x, y + scale, scale, height - scale * 2);
+  ctx.drawImage(aButtonStyle2[4].image, x + scale, y + scale, width - scale * 2, height - scale * 2);
+  ctx.drawImage(aButtonStyle2[5].image, x + width - scale, y + scale, scale, height - scale * 2);
+  ctx.drawImage(aButtonStyle2[6].image, x, y + height - scale, scale, scale);
+  ctx.drawImage(aButtonStyle2[7].image, x + scale, y + height - scale, width - scale * 2, scale);
+  ctx.drawImage(aButtonStyle2[8].image, x + width - scale, y + height - scale, scale, scale);
 }
 
 //---------------------//

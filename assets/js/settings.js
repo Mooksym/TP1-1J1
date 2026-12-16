@@ -44,75 +44,75 @@ function settingsInit() {
 // BOUCLE //
 //--------//
 function settingsLoop() {
-  oContext.drawImage(oGameBg, 0, 0);
+  ctx.drawImage(oGameBg, 0, 0);
   drawGameMenuX();
 
-  oContext.font = "90px " + sSansSerif;
-  oContext.textAlign = "left";
-  oContext.fillStyle = sTimeeColor3;
-  oContext.fillText(`${oTrans.menuSetting}`, 50, 150);
+  ctx.font = "90px " + sSansSerif;
+  ctx.textAlign = "left";
+  ctx.fillStyle = sTimeeColor3;
+  ctx.fillText(`${oTrans.menuSetting}`, 50, 150);
 
-  oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = sScreenColor1;
-  oContext.fillText(`${oTrans.paramMusic}`, 50, 220);
-  oContext.fillText(`${oTrans.paramSound}`, 50, 270);
+  ctx.font = "20px " + sSansSerif;
+  ctx.fillStyle = sScreenColor1;
+  ctx.fillText(`${oTrans.paramMusic}`, 50, 220);
+  ctx.fillText(`${oTrans.paramSound}`, 50, 270);
 
   paramDrawMusic();
   paramDrawSound();
 }
 
 function paramDrawMusic() {
-  oContext.fillStyle = sTimeeColor2;
-  oContext.fillRect(oParamMusicSlider.x, oParamMusicSlider.y, oParamMusicSlider.width, oParamMusicSlider.height);
+  ctx.fillStyle = sTimeeColor2;
+  ctx.fillRect(oParamMusicSlider.x, oParamMusicSlider.y, oParamMusicSlider.width, oParamMusicSlider.height);
 
   let bHover = detectMouse(nMousePosX, nMousePosY, oParamMusicSlider.slider);
   if (bHover || oParamMusicSlider.slider.selected) {
-    oContext.fillStyle = sScreenColor1;
+    ctx.fillStyle = sScreenColor1;
   } else {
-    oContext.fillStyle = sScreenColor1;
+    ctx.fillStyle = sScreenColor1;
   }
-  oContext.strokeStyle = sTimeeColor1;
-  oContext.lineWidth = 4;
-  oContext.beginPath();
-  oContext.moveTo(oParamMusicSlider.slider.x + 20, oParamMusicSlider.slider.y);
-  oContext.lineTo(oParamMusicSlider.slider.x + 40, oParamMusicSlider.slider.y + 20);
-  oContext.lineTo(oParamMusicSlider.slider.x + 20, oParamMusicSlider.slider.y + 40);
-  oContext.lineTo(oParamMusicSlider.slider.x, oParamMusicSlider.slider.y + 20);
-  oContext.closePath();
-  oContext.fill();
-  oContext.stroke();
+  ctx.strokeStyle = sTimeeColor1;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(oParamMusicSlider.slider.x + 20, oParamMusicSlider.slider.y);
+  ctx.lineTo(oParamMusicSlider.slider.x + 40, oParamMusicSlider.slider.y + 20);
+  ctx.lineTo(oParamMusicSlider.slider.x + 20, oParamMusicSlider.slider.y + 40);
+  ctx.lineTo(oParamMusicSlider.slider.x, oParamMusicSlider.slider.y + 20);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-  oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = sScreenColor1;
-  oContext.textAlign = "right";
-  oContext.fillText(`${nMusicVolume * 100}%`, 810, 220);
+  ctx.font = "20px " + sSansSerif;
+  ctx.fillStyle = sScreenColor1;
+  ctx.textAlign = "right";
+  ctx.fillText(`${nMusicVolume * 100}%`, 810, 220);
 }
 
 function paramDrawSound() {
-  oContext.fillStyle = sTimeeColor2;
-  oContext.fillRect(oParamSoundSlider.x, oParamSoundSlider.y, oParamSoundSlider.width, oParamSoundSlider.height);
+  ctx.fillStyle = sTimeeColor2;
+  ctx.fillRect(oParamSoundSlider.x, oParamSoundSlider.y, oParamSoundSlider.width, oParamSoundSlider.height);
 
   let bHover = detectMouse(nMousePosX, nMousePosY, oParamSoundSlider.slider);
   if (bHover || oParamSoundSlider.slider.selected) {
-    oContext.fillStyle = sScreenColor2;
+    ctx.fillStyle = sScreenColor2;
   } else {
-    oContext.fillStyle = sScreenColor1;
+    ctx.fillStyle = sScreenColor1;
   }
-  oContext.strokeStyle = sTimeeColor1;
-  oContext.lineWidth = 4;
-  oContext.beginPath();
-  oContext.moveTo(oParamSoundSlider.slider.x + 20, oParamSoundSlider.slider.y);
-  oContext.lineTo(oParamSoundSlider.slider.x + 40, oParamSoundSlider.slider.y + 20);
-  oContext.lineTo(oParamSoundSlider.slider.x + 20, oParamSoundSlider.slider.y + 40);
-  oContext.lineTo(oParamSoundSlider.slider.x, oParamSoundSlider.slider.y + 20);
-  oContext.closePath();
-  oContext.fill();
-  oContext.stroke();
+  ctx.strokeStyle = sTimeeColor1;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(oParamSoundSlider.slider.x + 20, oParamSoundSlider.slider.y);
+  ctx.lineTo(oParamSoundSlider.slider.x + 40, oParamSoundSlider.slider.y + 20);
+  ctx.lineTo(oParamSoundSlider.slider.x + 20, oParamSoundSlider.slider.y + 40);
+  ctx.lineTo(oParamSoundSlider.slider.x, oParamSoundSlider.slider.y + 20);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-  oContext.font = "20px " + sSansSerif;
-  oContext.fillStyle = sScreenColor1;
-  oContext.textAlign = "right";
-  oContext.fillText(`${nSoundVolume * 100}%`, 810, 270);
+  ctx.font = "20px " + sSansSerif;
+  ctx.fillStyle = sScreenColor1;
+  ctx.textAlign = "right";
+  ctx.fillText(`${nSoundVolume * 100}%`, 810, 270);
 }
 
 //----------------//

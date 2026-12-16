@@ -45,32 +45,32 @@ function gameMenuLoop() {
 
 function gameMenuDisplay() {
   // DARKEN BACKGROUND
-  oContext.fillStyle = "#00000082";
-  oContext.fillRect(0, 0, oCanvas.width, oCanvas.height);
+  ctx.fillStyle = "#00000082";
+  ctx.fillRect(0, 0, oCanvas.width, oCanvas.height);
 
-  oContext.fillStyle = "#000000c3";
-  oContext.beginPath();
-  oContext.moveTo(oCanvas.width / 6, 0);
-  oContext.lineTo((oCanvas.width / 6) * 5, 0);
-  oContext.lineTo((oCanvas.width / 6) * 5 - 60, oCanvas.height);
-  oContext.lineTo(oCanvas.width / 6 - 60, oCanvas.height);
-  oContext.closePath();
-  oContext.fill();
+  ctx.fillStyle = "#000000c3";
+  ctx.beginPath();
+  ctx.moveTo(oCanvas.width / 6, 0);
+  ctx.lineTo((oCanvas.width / 6) * 5, 0);
+  ctx.lineTo((oCanvas.width / 6) * 5 - 60, oCanvas.height);
+  ctx.lineTo(oCanvas.width / 6 - 60, oCanvas.height);
+  ctx.closePath();
+  ctx.fill();
 
   // QUIT BUTTON
   oGameMenuMenuButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuMenuButton);
   if (!oGameMenuMenuButton.pressed) {
     buttonStyle1(oGameMenuMenuButton.x, oGameMenuMenuButton.y, oGameMenuMenuButton.width, oGameMenuMenuButton.height, oGameMenuMenuButton.scale);
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 50px " + sSansSerif;
-    oContext.fillText(oTrans.gameMenuQuit, oGameMenuMenuButton.x + oGameMenuMenuButton.width / 2, oGameMenuMenuButton.y + 65);
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 50px " + sSansSerif;
+    ctx.fillText(oTrans.gameMenuQuit, oGameMenuMenuButton.x + oGameMenuMenuButton.width / 2, oGameMenuMenuButton.y + 65);
   } else {
     buttonStyle2(oGameMenuMenuButton.x, oGameMenuMenuButton.y, oGameMenuMenuButton.width, oGameMenuMenuButton.height, oGameMenuMenuButton.scale);
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 50px " + sSansSerif;
-    oContext.fillText(
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 50px " + sSansSerif;
+    ctx.fillText(
       oTrans.gameMenuQuit,
       oGameMenuMenuButton.x + oGameMenuMenuButton.width / 2,
       oGameMenuMenuButton.y + 65 + oGameMenuMenuButton.scale / 10,
@@ -87,10 +87,10 @@ function gameMenuDisplay() {
       oGameMenuSettingButton.height,
       oGameMenuSettingButton.scale,
     );
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 50px " + sSansSerif;
-    oContext.fillText(oTrans.menuSetting, oGameMenuSettingButton.x + oGameMenuSettingButton.width / 2, oGameMenuSettingButton.y + 65);
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 50px " + sSansSerif;
+    ctx.fillText(oTrans.menuSetting, oGameMenuSettingButton.x + oGameMenuSettingButton.width / 2, oGameMenuSettingButton.y + 65);
   } else {
     buttonStyle2(
       oGameMenuSettingButton.x,
@@ -99,10 +99,10 @@ function gameMenuDisplay() {
       oGameMenuSettingButton.height,
       oGameMenuSettingButton.scale,
     );
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 50px " + sSansSerif;
-    oContext.fillText(
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 50px " + sSansSerif;
+    ctx.fillText(
       oTrans.menuSetting,
       oGameMenuSettingButton.x + oGameMenuSettingButton.width / 2,
       oGameMenuSettingButton.y + 65 + oGameMenuSettingButton.scale / 10,
@@ -113,50 +113,50 @@ function gameMenuDisplay() {
   oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButton);
   if (!oCreditButton.pressed) {
     buttonStyle1(oGameMenuCreditButton.x, oGameMenuCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 25px " + sSansSerif;
-    oContext.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37);
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 25px " + sSansSerif;
+    ctx.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37);
   } else {
     buttonStyle2(oGameMenuCreditButton.x, oGameMenuCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 25px " + sSansSerif;
-    oContext.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37 + oCreditButton.scale / 10);
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 25px " + sSansSerif;
+    ctx.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37 + oCreditButton.scale / 10);
   }
 
   // Bouton couper l'audio
   oMuteButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButton);
   if (!oMuteButton.pressed) {
     buttonStyle1(oGameMenuMuteButton.x, oGameMenuMuteButton.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    oContext.drawImage(oMuteButton.image, oGameMenuMuteButton.x + 18, oGameMenuMuteButton.y + 12, 35, 35);
+    ctx.drawImage(oMuteButton.image, oGameMenuMuteButton.x + 18, oGameMenuMuteButton.y + 12, 35, 35);
   } else {
     buttonStyle2(oGameMenuMuteButton.x, oGameMenuMuteButton.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
-    oContext.drawImage(oMuteButton.image, oGameMenuMuteButton.x + 18, oGameMenuMuteButton.y + 12 + oMuteButton.scale / 10, 35, 35);
+    ctx.drawImage(oMuteButton.image, oGameMenuMuteButton.x + 18, oGameMenuMuteButton.y + 12 + oMuteButton.scale / 10, 35, 35);
   }
 
   // Bouton de traduction
   oTransButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButton);
   if (!oTransButton.pressed) {
     buttonStyle1(oGameMenuTransButton.x, oGameMenuTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 25px " + sSansSerif;
-    oContext.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37);
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 25px " + sSansSerif;
+    ctx.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37);
   } else {
     buttonStyle2(oGameMenuTransButton.x, oGameMenuTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    oContext.fillStyle = sScreenColor1;
-    oContext.textAlign = "center";
-    oContext.font = "bold 25px 'Kenney Future'";
-    oContext.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37 + oTransButton.scale / 10);
+    ctx.fillStyle = sScreenColor1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 25px 'Kenney Future'";
+    ctx.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37 + oTransButton.scale / 10);
   }
 
   // Title
-  oContext.textAlign = "left";
-  oContext.fillStyle = sTimeeColor3;
-  oContext.font = "bold 90px " + sSansSerif;
-  oContext.fillText("Timergia", 180, 100);
-  oContext.fillText("Casino", 175, 180);
+  ctx.textAlign = "left";
+  ctx.fillStyle = sTimeeColor3;
+  ctx.font = "bold 90px " + sSansSerif;
+  ctx.fillText("Timergia", 180, 100);
+  ctx.fillText("Casino", 175, 180);
 
   drawGameMenuX();
 }
@@ -165,9 +165,9 @@ function drawGameMenuX() {
   let bHover = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bHover) {
-    oContext.drawImage(oGameMenuMenuX.imagePressed, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+    ctx.drawImage(oGameMenuMenuX.imagePressed, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
   } else {
-    oContext.drawImage(oGameMenuMenuX.image, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+    ctx.drawImage(oGameMenuMenuX.image, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
   }
 }
 
