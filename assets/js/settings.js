@@ -65,7 +65,12 @@ function paramDrawMusic() {
   oContext.fillStyle = "#551b8c";
   oContext.fillRect(oParamMusicSlider.x, oParamMusicSlider.y, oParamMusicSlider.width, oParamMusicSlider.height);
 
-  oContext.fillStyle = "#aeb6df";
+  let bHover = detectMouse(nMousePosX, nMousePosY, oParamMusicSlider.slider);
+  if (bHover || oParamMusicSlider.slider.selected) {
+    oContext.fillStyle = "#848dd3";
+  } else {
+    oContext.fillStyle = "#aeb6df";
+  }
   oContext.strokeStyle = "#892be4";
   oContext.lineWidth = 4;
   oContext.beginPath();
@@ -87,7 +92,12 @@ function paramDrawSound() {
   oContext.fillStyle = "#551b8c";
   oContext.fillRect(oParamSoundSlider.x, oParamSoundSlider.y, oParamSoundSlider.width, oParamSoundSlider.height);
 
-  oContext.fillStyle = "#aeb6df";
+  let bHover = detectMouse(nMousePosX, nMousePosY, oParamSoundSlider.slider);
+  if (bHover || oParamSoundSlider.slider.selected) {
+    oContext.fillStyle = "#848dd3";
+  } else {
+    oContext.fillStyle = "#aeb6df";
+  }
   oContext.strokeStyle = "#892be4";
   oContext.lineWidth = 4;
   oContext.beginPath();
@@ -143,7 +153,7 @@ function settingsMoveSoundSliders() {
   }
 }
 
-function musicSliderOnMouseDown() {
+function settingsSliderOnMouseDown() {
   if (oParamMusicSlider.slider.selected) {
     oParamMusicSlider.slider.x = nMousePosX - 20;
     if (oParamMusicSlider.slider.x + 20 < oParamMusicSlider.x) {

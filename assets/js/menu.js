@@ -109,7 +109,7 @@ function menuLoop() {
     buttonStyle2(oTransButton.x, oTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
     oContext.fillStyle = "#aeb6df";
     oContext.textAlign = "center";
-    oContext.font = "bold 25px 'Kenney Future'";
+    oContext.font = `bold 25px ${sSansSerif}`;
     oContext.fillText(oTrans.lang, oTransButton.x + oTransButton.width / 2 + 2, oTransButton.y + 37 + oTransButton.scale / 10);
   }
 

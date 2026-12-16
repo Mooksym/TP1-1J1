@@ -12,10 +12,13 @@ let bMuted = true;
 let nMusicVolume = 1;
 let nSoundVolume = 1;
 
+let bPointer = false;
+
 let lang = "fr"; // fr, en, ru
 let oTrans = loadTranslations(lang);
 
-let sSansSerif = "'Kenney Future', 'Arial', 'sans-serif'";
+let sSansSerif = "'Kenney Future', 'Arial', sans-serif";
+let sSegment = "'Segments', monospace";
 
 let oCreditButton = {
   width: 160,
@@ -210,6 +213,7 @@ function init() {
 }
 
 function globalLoop() {
+  bPointer = false;
   switch (sGameStatus) {
     case "menu":
       menuLoop();
@@ -227,10 +231,13 @@ function globalLoop() {
       gameMenuLoop();
       break;
   }
+  mousePointer();
 }
 
 function detectMouse(nMousePosX, nMousePosY, object) {
   if (nMousePosX >= object.x && nMousePosX <= object.x + object.width && nMousePosY >= object.y && nMousePosY <= object.y + object.height) {
+    bPointer = true;
+
     return true;
   } else {
     return false;
@@ -244,6 +251,8 @@ function detectGameMenuMouse(nMousePosX, nMousePosY, nObjectX, nObjectY, nObject
     nMousePosY >= nObjectY &&
     nMousePosY <= nObjectY + nObjectHeight
   ) {
+    bPointer = true;
+
     return true;
   } else {
     return false;
@@ -295,7 +304,15 @@ function onMouseMove(event) {
   nMousePosY = event.offsetY;
 
   if (bMouseDown) {
-    musicSliderOnMouseDown();
+    settingsSliderOnMouseDown();
+  }
+}
+
+function mousePointer() {
+  if (bPointer && !oCanvas.classList.contains("cursor-pointer")) {
+    oCanvas.classList.add("cursor-pointer");
+  } else if (!bPointer && oCanvas.classList.contains("cursor-pointer")) {
+    oCanvas.classList.remove("cursor-pointer");
   }
 }
 
@@ -352,4 +369,25 @@ function buttonStyle2(x, y, width, height, scale) {
   oContext.drawImage(aButtonStyle2[6].image, x, y + height - scale, scale, scale);
   oContext.drawImage(aButtonStyle2[7].image, x + scale, y + height - scale, width - scale * 2, scale);
   oContext.drawImage(aButtonStyle2[8].image, x + width - scale, y + height - scale, scale, scale);
+}
+
+//---------------------//
+// FORMATAGE D'ÉNERGIE //
+//---------------------//
+function formatBigNumber(number) {
+  if (number < 1000) {
+    shownNumber = number;
+  } else if (number < 1000000) {
+    shownNumber = (number / 1000).toPrecision(3) + "k";
+  } else if (number < 1000000000) {
+    shownNumber = (number / 1000000).toPrecision(3) + "m";
+  } else if (number < 1000000000000) {
+    shownNumber = (number / 1000000000).toPrecision(3) + "b";
+  } else if (number < 1000000000000000) {
+    shownNumber = (number / 1000000000000).toPrecision(3) + "Qa";
+  } else if (number > 1000000000000000) {
+    shownNumber = "∞";
+    nEnergy = 1000000000000001;
+  }
+  return shownNumber;
 }
