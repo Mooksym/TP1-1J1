@@ -116,18 +116,13 @@ function menuLoop() {
   ctx.fillText("Timergia", oCanvas.width - 50, 210);
   ctx.fillText("Casino", oCanvas.width - 50, 290);
 
-  // TIM-EE
-  oMenuTimEE.animTime++;
-  if (oMenuTimEE.animTime == 1) {
-    oMenuTimEE.y = -80;
-  } else if (oMenuTimEE.animTime > 1 && oMenuTimEE.animTime < 120) {
-    oMenuTimEE.y = oMenuTimEE.y + 0.25;
-  } else if (oMenuTimEE.animTime >= 120 && oMenuTimEE.animTime < 240) {
-    oMenuTimEE.y = oMenuTimEE.y - 0.25;
-  } else if (oMenuTimEE.animTime == 240) {
-    oMenuTimEE.animTime = 0;
-  }
-  ctx.drawImage(oMenuTimEE.image, oMenuTimEE.x, oMenuTimEE.y, oMenuTimEE.width, oMenuTimEE.height);
+  menuDrawTimee();
+}
+
+function menuDrawTimee() {
+  let nOffset = smoothAnimation(30, oMenuTimEE, 240);
+
+  ctx.drawImage(oMenuTimEE.image, oMenuTimEE.x, oMenuTimEE.y + nOffset, oMenuTimEE.width, oMenuTimEE.height);
 }
 
 //----------------------------//
@@ -159,13 +154,10 @@ function detectTransClick() {
 
   if (bTransClicked && lang === "fr") {
     lang = "en";
-    // loadTranslations();
   } else if (bTransClicked && lang === "en") {
     lang = "ru";
-    // loadTranslations();
   } else if (bTransClicked && lang === "ru") {
     lang = "fr";
-    // loadTranslations();
   }
   oTrans = loadTranslations(lang);
 }

@@ -19,6 +19,10 @@ aUpgrades = [
     active: false,
     level: 0,
     rarity: "common",
+    image: new Image(),
+    src: "./assets/img/timees/purple.svg",
+    position: -1,
+    animTime: 0,
   },
   {
     name: "green",
@@ -26,6 +30,10 @@ aUpgrades = [
     active: false,
     level: 0,
     rarity: "common",
+    image: new Image(),
+    src: "./assets/img/timees/green.svg",
+    position: -1,
+    animTime: 0,
   },
   {
     name: "torquoise",
@@ -33,6 +41,10 @@ aUpgrades = [
     active: false,
     level: 0,
     rarity: "common",
+    image: new Image(),
+    src: "./assets/img/timees/torquoise.svg",
+    position: -1,
+    animTime: 0,
   },
   // Rares
   {
@@ -41,6 +53,10 @@ aUpgrades = [
     active: false,
     level: 0,
     rarity: "rare",
+    image: new Image(),
+    src: "./assets/img/timees/blue.svg",
+    position: -1,
+    animTime: 0,
   },
   // Légendaire
   {
@@ -49,8 +65,15 @@ aUpgrades = [
     active: false,
     level: 0,
     rarity: "legendary",
+    image: new Image(),
+    src: "./assets/img/timees/golden.svg",
+    position: -1,
+    animTime: 0,
   },
 ];
+for (let i = 0; i < aUpgrades.length; i++) {
+  aUpgrades[i].image.src = aUpgrades[i].src;
+}
 
 //----------------------//
 // ÉLÉMENTS D'INTERFACE //
@@ -264,6 +287,7 @@ function gameDisplay() {
 
   // AFFICHER ÉCRANS
   gameDrawTimeeDisplay();
+  gameDrawUpgrades();
   gameDrawTimeeInfoDisplay();
   gameDrawEnergyDisplay();
   gameDrawGeneratorDisplay();
@@ -305,6 +329,22 @@ function gameDrawTimeeDisplay() {
     }
 
     ctx.fillRect(oGameTimeeDisplay.pos[i].imageX, oGameTimeeDisplay.pos[i].imageY, oGameTimeeDisplay.imageWidth, oGameTimeeDisplay.imageHeight);
+  }
+}
+
+function gameDrawUpgrades() {
+  for (let i = 0; i < aUpgrades.length; i++) {
+    if (0 <= aUpgrades[i].position) {
+      let nOffset = smoothAnimation(2.5, aUpgrades[i], 240);
+
+      ctx.drawImage(
+        aUpgrades[i].image,
+        oGameTimeeDisplay.pos[aUpgrades[i].position].imageX,
+        oGameTimeeDisplay.pos[aUpgrades[i].position].imageY + nOffset,
+        oGameTimeeDisplay.imageWidth,
+        oGameTimeeDisplay.imageHeight,
+      );
+    }
   }
 }
 
