@@ -3,7 +3,7 @@ const oCanvas = document.getElementById("canvas");
 const ctx = oCanvas.getContext("2d");
 
 // Déclare l'état de jeu, utilisé par les fonctions principales pour activer les différentes fonctionnalitées du jeu
-let sGameStatus = "inventory"; // Valeurs possibles: menu, game, inventory, gameMenu, settings
+let sGameStatus = "game"; // Valeurs possibles: menu, game, inventory, gen, gameMenu, settings
 
 // Fonction utilisé par les menus accessible de plusieurs endroits comme les crédits ou les paramêtres
 let sPageSource; // "menu", "game"
@@ -228,7 +228,7 @@ oGameBg.src = "./assets/img/game_bg.webp";
 window.addEventListener("load", init);
 
 // FONCTION D'INITIALISATION
-// Active les fontions d'initialisations des différents scripts, ajoute les eventListeners requis, puis crée la boucle de jeu principale qui roule 60x/sec 
+// Active les fontions d'initialisations des différents scripts, ajoute les eventListeners requis, puis crée la boucle de jeu principale qui roule 60x/sec
 function init() {
   menuInit();
   settingsInit();
@@ -260,6 +260,9 @@ function globalLoop() {
       break;
     case "inventory":
       inventoryLoop();
+      break;
+    case "gen":
+      genLoop();
       break;
     case "gameMenu":
       gameMenuLoop();
@@ -316,6 +319,9 @@ function onClick() {
     case "inventory":
       inventoryOnClick();
       break;
+    case "gen":
+      genOnClick();
+      break;
     case "gameMenu":
       gameMenuOnClick();
       break;
@@ -340,6 +346,9 @@ function onKeyUp(event) {
       break;
     case "inventory":
       inventoryOnKeyUp(event);
+      break;
+    case "gen":
+      genOnKeyUp(event);
       break;
     case "gameMenu":
       gameMenuOnKeyUp(event);
@@ -450,7 +459,7 @@ function formatBigNumber(number) {
     shownNumber = "∞";
     nEnergy = 1000000000000001;
   }
-  return shownNumber;
+  return `${shownNumber}`;
 }
 
 //------------------//

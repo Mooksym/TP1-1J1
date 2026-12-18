@@ -109,7 +109,6 @@ function inventoryDrawTimee() {
   }
 
   for (let rows = 0; rows < 3; rows++) {
-    // console.log(rows);
     let nID = rows;
     let oPos = {
       x: 143 - 10 * rows,

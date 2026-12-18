@@ -264,6 +264,7 @@ let oGameGenerator = {
   imageWidth: 114,
   imageHeight: 73,
   error: 0,
+  cost: 50,
 };
 
 //------------------------------------------------------------------------------//
@@ -301,6 +302,7 @@ function gameDisplay() {
   ctx.font = `25px ${sSegment}`;
   ctx.fillStyle = oPalette.timee2;
   ctx.textAlign = "right";
+  ctx.textBaseline = "bottom";
   ctx.fillText(sShownEnergy, 883, 38);
 }
 
@@ -314,6 +316,8 @@ function drawCable() {
 
 function gameDrawTimeeDisplay() {
   for (let i = 0; i < oGameTimeeDisplay.pos.length; i++) {
+    // Opérateur ternaire =­­> (condition) ? (if true) : (else false)
+    // Enseigné par Marc-Alexendre, tuteur du centre d'aide
     let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oGameTimeeDisplay.pos[i]) : false;
 
     if (0 < oGameTimeeDisplay.pos[i].error) {
@@ -337,6 +341,7 @@ function gameDrawUpgrades() {
       y: 85 + rows * 174,
     };
 
+    // FIXME: Remplacer par oGameTimeeDisplay
     if (oUpgrades.active[nID]) {
       if (oUpgrades.active[nID].id) {
         ctx.drawImage(oUpgrades.all[oUpgrades.active[nID].id].image, oPos.x, oPos.y, 128, 85);
@@ -386,6 +391,23 @@ function gameDrawGeneratorDisplay() {
   }
 
   ctx.fillRect(oGameGenerator.imageX, oGameGenerator.imageY, oGameGenerator.imageWidth, oGameGenerator.imageHeight);
+
+  let sShownEnergy = formatBigNumber(oGameGenerator.cost);
+
+  ctx.fillStyle = oPalette.timee2;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(`${sShownEnergy}ㅤ`, oGameGenerator.imageX + oGameGenerator.imageWidth / 2, oGameGenerator.imageY + oGameGenerator.imageHeight / 2);
+
+  let nOffset = sShownEnergy.length * 5.5;
+
+  ctx.drawImage(
+    oLightnings.image,
+    oGameGenerator.imageX + oGameGenerator.imageWidth / 2 + nOffset,
+    oGameGenerator.imageY + oGameGenerator.imageHeight / 2 - 13,
+    13,
+    25,
+  );
 }
 
 function drawGameMenuBar() {
@@ -393,8 +415,6 @@ function drawGameMenuBar() {
     sGameStatus === "game"
       ? detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height)
       : false;
-
-  // Opérateur ternaire =­­> (condition) ? if true : else false
 
   if (bHover) {
     ctx.drawImage(oGameMenuMenuBar.imagePressed, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
@@ -521,8 +541,8 @@ function gameGeneratorOnClick() {
   let bClicked = detectMouse(nMousePosX, nMousePosY, oGameGenerator);
 
   if (bClicked) {
-    if (oGameGenerator.active) {
-      sGameStatus = "inventory";
+    if (oGameGenerator.cost <= nEnergy) {
+      sGameStatus = "gen";
     } else {
       oGameGenerator.error = 30;
     }
