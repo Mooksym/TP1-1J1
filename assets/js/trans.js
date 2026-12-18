@@ -13,6 +13,31 @@ function loadTranslations(lang) {
     translator2: "davthegl1tchy0ne",
     paramMusic: "Musique :",
     paramSound: "Effets sonores :",
+    timee: [
+      {
+        name: "TIM-EE Mauve",
+        desc: "Génération passive",
+      },
+      {
+        name: "TIM-EE Vert",
+        desc: "Plus de chance",
+      },
+      {
+        name: "TIM-EE Turquoise",
+        desc: "Plus d'énergie chaque click",
+      },
+      {
+        name: "TIM-EE Bleu",
+        desc: "Active la pluie d'énergie",
+      },
+      {
+        name: "TIM-EE Doré",
+        desc: "Multiplicateur global",
+      },
+    ],
+    inventory: {
+      active: "Actifs :",
+    },
   };
 
   // Traduction
@@ -30,20 +55,8 @@ function loadTranslations(lang) {
     oTrans.translator2 = "davthegl1tchy0ne";
     oTrans.paramMusic = "Music:";
     oTrans.paramSound = "Sound:";
+    oTrans.inventory.active = "Active :";
   } else if (lang == "fr") {
-    oTrans.lang = "fr";
-    oTrans.credit = "Crédits";
-    oTrans.menuPlay = "Jouer";
-    oTrans.menuSetting = "Paramètres";
-    oTrans.gameMenuQuit = "Quitter";
-    oTrans.coder = "Code par : Justin Boissonneault";
-    oTrans.asseter = "Ressources par : Justin Boissonneault";
-    oTrans.mather = "Aide mathématique : Stéphane Delattre";
-    oTrans.translator = "Traductions par :";
-    oTrans.translator1 = "Justin Boissonneault";
-    oTrans.translator2 = "davthegl1tchy0ne";
-    oTrans.paramMusic = "Musique :";
-    oTrans.paramSound = "Effets sonores :";
   } else if (lang == "ru") {
     oTrans.lang = "ru";
     oTrans.credit = "Титры";

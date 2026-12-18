@@ -39,13 +39,13 @@ function menuLoop() {
   oMenuPlayButton.pressed = detectMouse(nMousePosX, nMousePosY, oMenuPlayButton);
   if (!oMenuPlayButton.pressed) {
     buttonStyle1(oMenuPlayButton.x, oMenuPlayButton.y, oMenuPlayButton.width, oMenuPlayButton.height, oMenuPlayButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(oTrans.menuPlay, oMenuPlayButton.x + oMenuPlayButton.width / 2, oMenuPlayButton.y + 65);
   } else {
     buttonStyle2(oMenuPlayButton.x, oMenuPlayButton.y, oMenuPlayButton.width, oMenuPlayButton.height, oMenuPlayButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(oTrans.menuPlay, oMenuPlayButton.x + oMenuPlayButton.width / 2, oMenuPlayButton.y + 65 + oMenuPlayButton.scale / 10);
@@ -55,13 +55,13 @@ function menuLoop() {
   oMenuSettingButton.pressed = detectMouse(nMousePosX, nMousePosY, oMenuSettingButton);
   if (!oMenuSettingButton.pressed) {
     buttonStyle1(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(oTrans.menuSetting, oMenuSettingButton.x + oMenuSettingButton.width / 2, oMenuSettingButton.y + 65);
   } else {
     buttonStyle2(oMenuSettingButton.x, oMenuSettingButton.y, oMenuSettingButton.width, oMenuSettingButton.height, oMenuSettingButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(oTrans.menuSetting, oMenuSettingButton.x + oMenuSettingButton.width / 2, oMenuSettingButton.y + 65 + oMenuSettingButton.scale / 10);
@@ -71,13 +71,13 @@ function menuLoop() {
   oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oCreditButton);
   if (!oCreditButton.pressed) {
     buttonStyle1(oCreditButton.x, oCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 25px " + sSansSerif;
     ctx.fillText(oTrans.credit, oCreditButton.x + oCreditButton.width / 2 + 2, oCreditButton.y + 37);
   } else {
     buttonStyle2(oCreditButton.x, oCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 25px " + sSansSerif;
     ctx.fillText(oTrans.credit, oCreditButton.x + oCreditButton.width / 2 + 2, oCreditButton.y + 37 + oCreditButton.scale / 10);
@@ -97,13 +97,13 @@ function menuLoop() {
   oTransButton.pressed = detectMouse(nMousePosX, nMousePosY, oTransButton);
   if (!oTransButton.pressed) {
     buttonStyle1(oTransButton.x, oTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 25px " + sSansSerif;
     ctx.fillText(oTrans.lang, oTransButton.x + oTransButton.width / 2 + 2, oTransButton.y + 37);
   } else {
     buttonStyle2(oTransButton.x, oTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = `bold 25px ${sSansSerif}`;
     ctx.fillText(oTrans.lang, oTransButton.x + oTransButton.width / 2 + 2, oTransButton.y + 37 + oTransButton.scale / 10);
@@ -111,7 +111,7 @@ function menuLoop() {
 
   // Title
   ctx.textAlign = "right";
-  ctx.fillStyle = sTimeeColor3;
+  ctx.fillStyle = oPalette.timee3;
   ctx.font = "bold 90px " + sSansSerif;
   ctx.fillText("Timergia", oCanvas.width - 50, 210);
   ctx.fillText("Casino", oCanvas.width - 50, 290);

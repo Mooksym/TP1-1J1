@@ -1,19 +1,27 @@
+// Constante pour un accès facile au canvas et au contexte 2D
 const oCanvas = document.getElementById("canvas");
 const ctx = oCanvas.getContext("2d");
 
-let sGameStatus = "menu"; // menu, game, inventory, gameMenu, settings
+// Déclare l'état de jeu, utilisé par les fonctions principales pour activer les différentes fonctionnalitées du jeu
+let sGameStatus = "inventory"; // Valeurs possibles: menu, game, inventory, gameMenu, settings
+
+// Fonction utilisé par les menus accessible de plusieurs endroits comme les crédits ou les paramêtres
 let sPageSource; // "menu", "game"
 
+// Variables pour entreposer les attributs de la souris
 let nMousePosX;
 let nMousePosY;
 let bMouseDown = false;
 
+// Variables pour contrôler le volume sonore du jeu
 let bMuted = true;
 let nMusicVolume = 1;
 let nSoundVolume = 1;
 
+// Variable pour voir si la souris devrait être un pointeur
 let bPointer = false;
 
+// Variables pour les traductions
 let lang = "fr"; // fr, en, ru
 let oTrans = loadTranslations(lang);
 
@@ -22,13 +30,16 @@ const sSansSerif = "'Kenney Future', 'Arial', sans-serif";
 const sSegment = "'Segments', monospace";
 
 // Constantes pour les couleurs
-const sScreenColor1 = "#aeb6df";
-const sScreenColor2 = "#848dd3";
-const sScreenColor3 = "#d38484";
-const sTimeeColor1 = "#892be4";
-const sTimeeColor2 = "#551b8c";
-const sTimeeColor3 = "#3fe4d6";
+const oPalette = {
+  screen1: "#aeb6df",
+  screen2: "#848dd3",
+  screen3: "#d38484",
+  timee1: "#892be4",
+  timee2: "#551b8c",
+  timee3: "#3fe4d6",
+};
 
+// Déclaration des varibles des boutons
 let oCreditButton = {
   width: 160,
   height: 60,
@@ -60,6 +71,7 @@ let oTransButton = {
   pressed: false,
 };
 
+// Déclare les neufs parties d'un bouton non-appuyé
 let aButtonStyle1 = [
   {
     image: new Image(),
@@ -108,6 +120,7 @@ aButtonStyle1[6].image.src = aButtonStyle1[6].src;
 aButtonStyle1[7].image.src = aButtonStyle1[7].src;
 aButtonStyle1[8].image.src = aButtonStyle1[8].src;
 
+// Déclare les neufs parties d'un bouton appuyé
 let aButtonStyle2 = [
   {
     image: new Image(),
@@ -156,6 +169,7 @@ aButtonStyle2[6].image.src = aButtonStyle2[6].src;
 aButtonStyle2[7].image.src = aButtonStyle2[7].src;
 aButtonStyle2[8].image.src = aButtonStyle2[8].src;
 
+// Déclare les neufs parties du contour d'un bouton appuyé
 let aButtonStyle2ol = [
   {
     image: new Image(),
@@ -204,13 +218,17 @@ aButtonStyle2ol[6].image.src = aButtonStyle2ol[6].src;
 aButtonStyle2ol[7].image.src = aButtonStyle2ol[7].src;
 aButtonStyle2ol[8].image.src = aButtonStyle2ol[8].src;
 
+// Variable qui contient l'arrière plan du jeu (Fait par Maxym)
 let oGameBg = new Image();
 oGameBg.src = "./assets/img/game_bg.webp";
 
 //------------------------------------------------------------------------------//
 
+// Charge le jeu après que la page HTML aie chargée
 window.addEventListener("load", init);
 
+// FONCTION D'INITIALISATION
+// Active les fontions d'initialisations des différents scripts, ajoute les eventListeners requis, puis crée la boucle de jeu principale qui roule 60x/sec 
 function init() {
   menuInit();
   settingsInit();
@@ -223,6 +241,8 @@ function init() {
   setInterval(globalLoop, 1000 / 60);
 }
 
+// BOUCLE GLOBALE
+// Active les boucles des différents scripts puis charge la fonction pour changer la souris en pointeur
 function globalLoop() {
   bPointer = false;
   switch (sGameStatus) {
@@ -248,6 +268,8 @@ function globalLoop() {
   mousePointer();
 }
 
+// FONCTION POUR DÉTECTER LA SOURIS
+// Retourne une valeur true/false si la souris est dans la région rectangulaire défini par les paramêtres
 function detectMouse(nMousePosX, nMousePosY, object) {
   if (nMousePosX >= object.x && nMousePosX <= object.x + object.width && nMousePosY >= object.y && nMousePosY <= object.y + object.height) {
     bPointer = true;
@@ -258,6 +280,8 @@ function detectMouse(nMousePosX, nMousePosY, object) {
   }
 }
 
+// FONCTION POUR DÉTECTER LA SOURIS SUR LE BOUTON MENU DE JEU
+// Puisque le bouton menu de jeu est un trapèse, il faut modifier la détection. Au lieux de tracer une ligne droite pour chaque extrémité de la région, cette version modifié utilise une pente comme extrémité droite
 function detectGameMenuMouse(nMousePosX, nMousePosY, nObjectX, nObjectY, nObjectWidth, nObjectHeight) {
   if (
     nMousePosX >= nObjectX &&
@@ -273,6 +297,8 @@ function detectGameMenuMouse(nMousePosX, nMousePosY, nObjectX, nObjectY, nObject
   }
 }
 
+// FONCTION GLOBALE DE CLICK
+// Appelé par un eventListener, appelle les différentes fonctions OnClick des scripts basé sur l'état de jeu
 function onClick() {
   switch (sGameStatus) {
     case "menu":
@@ -296,6 +322,8 @@ function onClick() {
   }
 }
 
+// FONCTION GLOBALE DE KEYUP
+// Appelé par un eventListener, appelle les différentes fonctions OnKeyUp des scripts basé sur l'état de jeu
 function onKeyUp(event) {
   switch (sGameStatus) {
     case "menu":
@@ -319,6 +347,8 @@ function onKeyUp(event) {
   }
 }
 
+// FONCTION BOUGER LA SOURIS
+// Appelé par un eventListener, store la position de la souris globalement lorsque la sourie se déplace. Permet aussi de faire fonctionner les sliders en relation avec onMouseDown()
 function onMouseMove(event) {
   nMousePosX = event.offsetX;
   nMousePosY = event.offsetY;
@@ -328,6 +358,8 @@ function onMouseMove(event) {
   }
 }
 
+// FONCTION POUR CHANGER LA SOURIS
+// Lorsque bPointer est true, on vérifie si le canvas a la classe "cursor-pointer". Si il ne l'a pas, on lui ajoute. Fait le contraire lorsque bPointer est false
 function mousePointer() {
   if (bPointer && !oCanvas.classList.contains("cursor-pointer")) {
     oCanvas.classList.add("cursor-pointer");
@@ -336,6 +368,8 @@ function mousePointer() {
   }
 }
 
+// FONCTION SOURIS APPUYÉ
+// Lorsque la souris est appuyé, met bMouseDown à true. Si l'état de jeu est à "settings" et qu'un des sliders est en collision avec la souris met le slider.selected à true.
 function onMouseDown() {
   bMouseDown = true;
 
@@ -349,6 +383,8 @@ function onMouseDown() {
   }
 }
 
+// FONCTION SOURIS LEVÉE
+// Lorsque la souris est levée, met bMouseDown à false. Si l'état de jeu est à "settings", appelle la fonction settingsOnMouseUp()
 function onMouseUp() {
   bMouseDown = false;
 
@@ -357,6 +393,10 @@ function onMouseUp() {
   }
 }
 
+//-------------------------------//
+// FONCTION D'ASSEMBLE DE BOUTON //
+//-------------------------------//
+// Basé sur une position, une taille et une échelle, la fonction construit un bouton en 9 partie. Seulement les sections au centre sont étirée pour garder les boutons consistants entre eux. L'échelle change la taille de tout le bouton.
 function buttonStyle1(x, y, width, height, scale) {
   ctx.drawImage(aButtonStyle1[0].image, x, y, scale, scale);
   ctx.drawImage(aButtonStyle1[1].image, x + scale, y, width - 2 * scale, scale);
@@ -394,6 +434,7 @@ function buttonStyle2(x, y, width, height, scale) {
 //---------------------//
 // FORMATAGE D'ÉNERGIE //
 //---------------------//
+// Prends un nombre en paramêtre, pour chaque 10³ la fonction lui mets une abbréviation différente. Retourne un string avec le nombre formatté.
 function formatBigNumber(number) {
   if (number < 1000) {
     shownNumber = number;

@@ -11,69 +11,66 @@ nClickBoost = 0;
 // AMÉLIORATIONS //
 //---------------//
 // Déclare toutes les améliorations en ordre croissant de rarité
-aUpgrades = [
-  // Communes
-  {
-    name: "purple",
-    transKey: "oTrans.timee.purple",
-    active: false,
-    level: 0,
-    rarity: "common",
-    image: new Image(),
-    src: "./assets/img/timees/purple.svg",
-    position: -1,
-    animTime: 0,
-  },
-  {
-    name: "green",
-    transKey: "oTrans.timee.green",
-    active: false,
-    level: 0,
-    rarity: "common",
-    image: new Image(),
-    src: "./assets/img/timees/green.svg",
-    position: -1,
-    animTime: 0,
-  },
-  {
-    name: "torquoise",
-    transKey: "oTrans.timee.torquoise",
-    active: false,
-    level: 0,
-    rarity: "common",
-    image: new Image(),
-    src: "./assets/img/timees/torquoise.svg",
-    position: -1,
-    animTime: 0,
-  },
-  // Rares
-  {
-    name: "blue",
-    transKey: "oTrans.timee.blue",
-    active: false,
-    level: 0,
-    rarity: "rare",
-    image: new Image(),
-    src: "./assets/img/timees/blue.svg",
-    position: -1,
-    animTime: 0,
-  },
-  // Légendaire
-  {
-    name: "golden",
-    transKey: "oTrans.timee.golden",
-    active: false,
-    level: 0,
-    rarity: "legendary",
-    image: new Image(),
-    src: "./assets/img/timees/golden.svg",
-    position: -1,
-    animTime: 0,
-  },
-];
-for (let i = 0; i < aUpgrades.length; i++) {
-  aUpgrades[i].image.src = aUpgrades[i].src;
+let oUpgrades = {
+  all: [
+    // Communes
+    {
+      name: "purple",
+      discovered: false,
+      level: 0,
+      rarity: "common",
+      image: new Image(),
+      src: "./assets/img/timees/purple.svg",
+      animTime: 0,
+    },
+    {
+      name: "green",
+      discovered: false,
+      level: 0,
+      rarity: "common",
+      image: new Image(),
+      src: "./assets/img/timees/green.svg",
+      animTime: 0,
+    },
+    {
+      name: "torquoise",
+      discovered: false,
+      level: 0,
+      rarity: "common",
+      image: new Image(),
+      src: "./assets/img/timees/torquoise.svg",
+      animTime: 0,
+    },
+    // Rares
+    {
+      name: "blue",
+      discovered: false,
+      level: 0,
+      rarity: "rare",
+      image: new Image(),
+      src: "./assets/img/timees/blue.svg",
+      animTime: 0,
+    },
+    // Légendaire
+    {
+      name: "golden",
+      discovered: false,
+      level: 0,
+      rarity: "legendary",
+      image: new Image(),
+      src: "./assets/img/timees/golden.svg",
+      animTime: 0,
+    },
+  ],
+  unlocked: [],
+  active: [{}],
+};
+for (let i = 0; i < oUpgrades.all.length; i++) {
+  oUpgrades.all[i].image.src = oUpgrades.all[i].src;
 }
+
+let oNa = new Image();
+oNa.src = "./assets/img/na.webp";
 
 //----------------------//
 // ÉLÉMENTS D'INTERFACE //
@@ -302,7 +299,7 @@ function gameDisplay() {
 
   let sShownEnergy = formatBigNumber(nEnergy);
   ctx.font = `25px ${sSegment}`;
-  ctx.fillStyle = sTimeeColor2;
+  ctx.fillStyle = oPalette.timee2;
   ctx.textAlign = "right";
   ctx.fillText(sShownEnergy, 883, 38);
 }
@@ -320,12 +317,12 @@ function gameDrawTimeeDisplay() {
     let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oGameTimeeDisplay.pos[i]) : false;
 
     if (0 < oGameTimeeDisplay.pos[i].error) {
-      ctx.fillStyle = sScreenColor3;
+      ctx.fillStyle = oPalette.screen3;
       oGameTimeeDisplay.pos[i].error--;
     } else if (bHover) {
-      ctx.fillStyle = sScreenColor2;
+      ctx.fillStyle = oPalette.screen2;
     } else {
-      ctx.fillStyle = sScreenColor1;
+      ctx.fillStyle = oPalette.screen1;
     }
 
     ctx.fillRect(oGameTimeeDisplay.pos[i].imageX, oGameTimeeDisplay.pos[i].imageY, oGameTimeeDisplay.imageWidth, oGameTimeeDisplay.imageHeight);
@@ -333,17 +330,19 @@ function gameDrawTimeeDisplay() {
 }
 
 function gameDrawUpgrades() {
-  for (let i = 0; i < aUpgrades.length; i++) {
-    if (0 <= aUpgrades[i].position) {
-      let nOffset = smoothAnimation(2.5, aUpgrades[i], 240);
+  for (let rows = 0; rows < 3; rows++) {
+    let nID = rows;
+    let oPos = {
+      x: 22,
+      y: 85 + rows * 174,
+    };
 
-      ctx.drawImage(
-        aUpgrades[i].image,
-        oGameTimeeDisplay.pos[aUpgrades[i].position].imageX,
-        oGameTimeeDisplay.pos[aUpgrades[i].position].imageY + nOffset,
-        oGameTimeeDisplay.imageWidth,
-        oGameTimeeDisplay.imageHeight,
-      );
+    if (oUpgrades.active[nID]) {
+      if (oUpgrades.active[nID].id) {
+        ctx.drawImage(oUpgrades.all[oUpgrades.active[nID].id].image, oPos.x, oPos.y, 128, 85);
+      }
+    } else {
+      ctx.drawImage(oNa, oPos.x, oPos.y, 128, 85);
     }
   }
 }
@@ -353,12 +352,12 @@ function gameDrawTimeeInfoDisplay() {
     let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oGameTimeeInfoDisplay.pos[i]) : false;
 
     if (0 < oGameTimeeInfoDisplay.pos[i].error) {
-      ctx.fillStyle = sScreenColor3;
+      ctx.fillStyle = oPalette.screen3;
       oGameTimeeInfoDisplay.pos[i].error--;
     } else if (bHover) {
-      ctx.fillStyle = sScreenColor2;
+      ctx.fillStyle = oPalette.screen2;
     } else {
-      ctx.fillStyle = sScreenColor1;
+      ctx.fillStyle = oPalette.screen1;
     }
 
     ctx.fillRect(
@@ -378,12 +377,12 @@ function gameDrawGeneratorDisplay() {
   let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oGameGenerator) : false;
 
   if (0 < oGameGenerator.error) {
-    ctx.fillStyle = sScreenColor3;
+    ctx.fillStyle = oPalette.screen3;
     oGameGenerator.error--;
   } else if (bHover) {
-    ctx.fillStyle = sScreenColor2;
+    ctx.fillStyle = oPalette.screen2;
   } else {
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
   }
 
   ctx.fillRect(oGameGenerator.imageX, oGameGenerator.imageY, oGameGenerator.imageWidth, oGameGenerator.imageHeight);

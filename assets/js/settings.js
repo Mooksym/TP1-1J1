@@ -49,11 +49,11 @@ function settingsLoop() {
 
   ctx.font = "90px " + sSansSerif;
   ctx.textAlign = "left";
-  ctx.fillStyle = sTimeeColor3;
+  ctx.fillStyle = oPalette.timee3;
   ctx.fillText(`${oTrans.menuSetting}`, 50, 150);
 
   ctx.font = "20px " + sSansSerif;
-  ctx.fillStyle = sScreenColor1;
+  ctx.fillStyle = oPalette.screen1;
   ctx.fillText(`${oTrans.paramMusic}`, 50, 220);
   ctx.fillText(`${oTrans.paramSound}`, 50, 270);
 
@@ -62,16 +62,16 @@ function settingsLoop() {
 }
 
 function paramDrawMusic() {
-  ctx.fillStyle = sTimeeColor2;
+  ctx.fillStyle = oPalette.timee2;
   ctx.fillRect(oParamMusicSlider.x, oParamMusicSlider.y, oParamMusicSlider.width, oParamMusicSlider.height);
 
   let bHover = detectMouse(nMousePosX, nMousePosY, oParamMusicSlider.slider);
   if (bHover || oParamMusicSlider.slider.selected) {
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen2;
   } else {
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
   }
-  ctx.strokeStyle = sTimeeColor1;
+  ctx.strokeStyle = oPalette.timee1;
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(oParamMusicSlider.slider.x + 20, oParamMusicSlider.slider.y);
@@ -83,22 +83,22 @@ function paramDrawMusic() {
   ctx.stroke();
 
   ctx.font = "20px " + sSansSerif;
-  ctx.fillStyle = sScreenColor1;
+  ctx.fillStyle = oPalette.screen1;
   ctx.textAlign = "right";
   ctx.fillText(`${nMusicVolume * 100}%`, 810, 220);
 }
 
 function paramDrawSound() {
-  ctx.fillStyle = sTimeeColor2;
+  ctx.fillStyle = oPalette.timee2;
   ctx.fillRect(oParamSoundSlider.x, oParamSoundSlider.y, oParamSoundSlider.width, oParamSoundSlider.height);
 
   let bHover = detectMouse(nMousePosX, nMousePosY, oParamSoundSlider.slider);
   if (bHover || oParamSoundSlider.slider.selected) {
-    ctx.fillStyle = sScreenColor2;
+    ctx.fillStyle = oPalette.screen2;
   } else {
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
   }
-  ctx.strokeStyle = sTimeeColor1;
+  ctx.strokeStyle = oPalette.timee1;
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(oParamSoundSlider.slider.x + 20, oParamSoundSlider.slider.y);
@@ -110,7 +110,7 @@ function paramDrawSound() {
   ctx.stroke();
 
   ctx.font = "20px " + sSansSerif;
-  ctx.fillStyle = sScreenColor1;
+  ctx.fillStyle = oPalette.screen1;
   ctx.textAlign = "right";
   ctx.fillText(`${nSoundVolume * 100}%`, 810, 270);
 }

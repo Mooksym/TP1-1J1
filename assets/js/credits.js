@@ -3,11 +3,11 @@ function creditsLoop() {
 
   ctx.font = "90px " + sSansSerif;
   ctx.textAlign = "left";
-  ctx.fillStyle = sTimeeColor3;
+  ctx.fillStyle = oPalette.timee3;
   ctx.fillText(`${oTrans.credit}`, 50, 150);
 
   ctx.font = "20px " + sSansSerif;
-  ctx.fillStyle = sScreenColor1;
+  ctx.fillStyle = oPalette.screen1;
   ctx.fillText(`${oTrans.coder}`, 50, 200);
   ctx.fillText(`${oTrans.asseter}`, 50, 235);
   ctx.fillText(`${oTrans.mather}`, 50, 270);

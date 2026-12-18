@@ -61,13 +61,13 @@ function gameMenuDisplay() {
   oGameMenuMenuButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuMenuButton);
   if (!oGameMenuMenuButton.pressed) {
     buttonStyle1(oGameMenuMenuButton.x, oGameMenuMenuButton.y, oGameMenuMenuButton.width, oGameMenuMenuButton.height, oGameMenuMenuButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(oTrans.gameMenuQuit, oGameMenuMenuButton.x + oGameMenuMenuButton.width / 2, oGameMenuMenuButton.y + 65);
   } else {
     buttonStyle2(oGameMenuMenuButton.x, oGameMenuMenuButton.y, oGameMenuMenuButton.width, oGameMenuMenuButton.height, oGameMenuMenuButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(
@@ -87,7 +87,7 @@ function gameMenuDisplay() {
       oGameMenuSettingButton.height,
       oGameMenuSettingButton.scale,
     );
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(oTrans.menuSetting, oGameMenuSettingButton.x + oGameMenuSettingButton.width / 2, oGameMenuSettingButton.y + 65);
@@ -99,7 +99,7 @@ function gameMenuDisplay() {
       oGameMenuSettingButton.height,
       oGameMenuSettingButton.scale,
     );
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 50px " + sSansSerif;
     ctx.fillText(
@@ -113,13 +113,13 @@ function gameMenuDisplay() {
   oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButton);
   if (!oCreditButton.pressed) {
     buttonStyle1(oGameMenuCreditButton.x, oGameMenuCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 25px " + sSansSerif;
     ctx.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37);
   } else {
     buttonStyle2(oGameMenuCreditButton.x, oGameMenuCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 25px " + sSansSerif;
     ctx.fillText(oTrans.credit, oGameMenuCreditButton.x + oCreditButton.width / 2 + 2, oGameMenuCreditButton.y + 37 + oCreditButton.scale / 10);
@@ -139,13 +139,13 @@ function gameMenuDisplay() {
   oTransButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButton);
   if (!oTransButton.pressed) {
     buttonStyle1(oGameMenuTransButton.x, oGameMenuTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 25px " + sSansSerif;
     ctx.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37);
   } else {
     buttonStyle2(oGameMenuTransButton.x, oGameMenuTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
-    ctx.fillStyle = sScreenColor1;
+    ctx.fillStyle = oPalette.screen1;
     ctx.textAlign = "center";
     ctx.font = "bold 25px 'Kenney Future'";
     ctx.fillText(oTrans.lang, oGameMenuTransButton.x + oTransButton.width / 2 + 2, oGameMenuTransButton.y + 37 + oTransButton.scale / 10);
@@ -153,7 +153,7 @@ function gameMenuDisplay() {
 
   // Title
   ctx.textAlign = "left";
-  ctx.fillStyle = sTimeeColor3;
+  ctx.fillStyle = oPalette.timee3;
   ctx.font = "bold 90px " + sSansSerif;
   ctx.fillText("Timergia", 180, 100);
   ctx.fillText("Casino", 175, 180);
