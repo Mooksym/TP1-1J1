@@ -58,7 +58,7 @@ function gameMenuDisplay() {
   ctx.fill();
 
   // QUIT BUTTON
-  oGameMenuMenuButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuMenuButton);
+  oGameMenuMenuButton.pressed = detectMouse(oGameMenuMenuButton);
   if (!oGameMenuMenuButton.pressed) {
     buttonStyle1(oGameMenuMenuButton.x, oGameMenuMenuButton.y, oGameMenuMenuButton.width, oGameMenuMenuButton.height, oGameMenuMenuButton.scale);
     ctx.fillStyle = oPalette.screen1;
@@ -78,7 +78,7 @@ function gameMenuDisplay() {
   }
 
   // Bouton de paramêtre
-  oGameMenuSettingButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuSettingButton);
+  oGameMenuSettingButton.pressed = detectMouse(oGameMenuSettingButton);
   if (!oGameMenuSettingButton.pressed) {
     buttonStyle1(
       oGameMenuSettingButton.x,
@@ -110,7 +110,7 @@ function gameMenuDisplay() {
   }
 
   // Bouton de crédits
-  oCreditButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButton);
+  oCreditButton.pressed = detectMouse(oGameMenuCreditButton);
   if (!oCreditButton.pressed) {
     buttonStyle1(oGameMenuCreditButton.x, oGameMenuCreditButton.y, oCreditButton.width, oCreditButton.height, oCreditButton.scale);
     ctx.fillStyle = oPalette.screen1;
@@ -126,7 +126,7 @@ function gameMenuDisplay() {
   }
 
   // Bouton couper l'audio
-  oMuteButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButton);
+  oMuteButton.pressed = detectMouse(oGameMenuMuteButton);
   if (!oMuteButton.pressed) {
     buttonStyle1(oGameMenuMuteButton.x, oGameMenuMuteButton.y, oMuteButton.width, oMuteButton.height, oMuteButton.scale);
     ctx.drawImage(oMuteButton.image, oGameMenuMuteButton.x + 18, oGameMenuMuteButton.y + 12, 35, 35);
@@ -136,7 +136,7 @@ function gameMenuDisplay() {
   }
 
   // Bouton de traduction
-  oTransButton.pressed = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButton);
+  oTransButton.pressed = detectMouse(oGameMenuTransButton);
   if (!oTransButton.pressed) {
     buttonStyle1(oGameMenuTransButton.x, oGameMenuTransButton.y, oTransButton.width, oTransButton.height, oTransButton.scale);
     ctx.fillStyle = oPalette.screen1;
@@ -162,7 +162,7 @@ function gameMenuDisplay() {
 }
 
 function drawGameMenuX() {
-  let bHover = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+  let bHover = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bHover) {
     ctx.drawImage(oGameMenuMenuX.imagePressed, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
@@ -187,14 +187,14 @@ function gameMenuOnClick() {
 }
 
 function gameMenuQuitOnClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuMenuButton);
+  let bClicked = detectMouse(oGameMenuMenuButton);
 
   if (bClicked) {
     sGameStatus = "menu";
   }
 }
 function gameMenuSettingOnClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuSettingButton);
+  let bClicked = detectMouse(oGameMenuSettingButton);
 
   if (bClicked) {
     sGameStatus = "settings";
@@ -203,7 +203,7 @@ function gameMenuSettingOnClick() {
 }
 
 function gameMenuDetectMuteClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuMuteButton);
+  let bClicked = detectMouse(oGameMenuMuteButton);
 
   if (bClicked && !bMuted) {
     oMuteButton.image.src = oMuteButton.srcMuted;
@@ -215,7 +215,7 @@ function gameMenuDetectMuteClick() {
 }
 
 function gameMenuDetectTransClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuTransButton);
+  let bClicked = detectMouse(oGameMenuTransButton);
 
   if (bClicked && lang === "fr") {
     lang = "en";
@@ -228,7 +228,7 @@ function gameMenuDetectTransClick() {
 }
 
 function gameMenuCreditsOnClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameMenuCreditButton);
+  let bClicked = detectMouse(oGameMenuCreditButton);
 
   if (bClicked) {
     sGameStatus = "credits";

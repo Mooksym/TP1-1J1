@@ -52,7 +52,7 @@ function inventoryDrawScreens() {
 
   oBackground.x = 333;
   oBackground.y = 425;
-  let bHover = detectMouse(nMousePosX, nMousePosY, oBackground);
+  let bHover = detectMouse(oBackground);
   ctx.fillStyle = bHover ? oPalette.screen2 : oPalette.screen1;
   ctx.fillRect(oBackground.x, oBackground.y, oBackground.width, oBackground.height);
 
@@ -63,7 +63,7 @@ function inventoryDrawScreens() {
       oBackground.x = columns * 150 + 370 - rows * 11;
       oBackground.y = rows * 100 + 95;
 
-      let bHover = detectMouse(nMousePosX, nMousePosY, oBackground);
+      let bHover = detectMouse(oBackground);
       ctx.fillStyle = bHover ? oPalette.screen2 : oPalette.screen1;
       ctx.fillRect(oBackground.x, oBackground.y, oBackground.width, oBackground.height);
 
@@ -81,7 +81,7 @@ function inventoryDrawScreens() {
     oBackground.x = 134 - rows * 14;
     oBackground.y = rows * 139 + 134;
 
-    let bHover = detectMouse(nMousePosX, nMousePosY, oBackground);
+    let bHover = detectMouse(oBackground);
     ctx.fillStyle = bHover ? oPalette.screen2 : oPalette.screen1;
     ctx.fillRect(oBackground.x, oBackground.y, oBackground.width, oBackground.height);
   }
@@ -162,7 +162,7 @@ function inventoryOnClick() {
 }
 
 function inventoryQuitOnClick() {
-  let bClicked = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+  let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
     sGameStatus = "game";

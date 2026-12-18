@@ -273,7 +273,7 @@ function globalLoop() {
 
 // FONCTION POUR DÉTECTER LA SOURIS
 // Retourne une valeur true/false si la souris est dans la région rectangulaire défini par les paramêtres
-function detectMouse(nMousePosX, nMousePosY, object) {
+function detectMouse(object) {
   if (nMousePosX >= object.x && nMousePosX <= object.x + object.width && nMousePosY >= object.y && nMousePosY <= object.y + object.height) {
     bPointer = true;
 
@@ -285,7 +285,7 @@ function detectMouse(nMousePosX, nMousePosY, object) {
 
 // FONCTION POUR DÉTECTER LA SOURIS SUR LE BOUTON MENU DE JEU
 // Puisque le bouton menu de jeu est un trapèse, il faut modifier la détection. Au lieux de tracer une ligne droite pour chaque extrémité de la région, cette version modifié utilise une pente comme extrémité droite
-function detectGameMenuMouse(nMousePosX, nMousePosY, nObjectX, nObjectY, nObjectWidth, nObjectHeight) {
+function detectGameMenuMouse(nObjectX, nObjectY, nObjectWidth, nObjectHeight) {
   if (
     nMousePosX >= nObjectX &&
     nMousePosY + ((nObjectY + 57) * nMousePosX) / 38 <= ((nObjectX + 90) * (nObjectY + 57)) / 38 &&
@@ -383,10 +383,10 @@ function onMouseDown() {
   bMouseDown = true;
 
   if (sGameStatus === "settings") {
-    if (detectMouse(nMousePosX, nMousePosY, oParamMusicSlider.slider)) {
+    if (detectMouse(oParamMusicSlider.slider)) {
       oParamMusicSlider.slider.selected = true;
     }
-    if (detectMouse(nMousePosX, nMousePosY, oParamSoundSlider.slider)) {
+    if (detectMouse(oParamSoundSlider.slider)) {
       oParamSoundSlider.slider.selected = true;
     }
   }

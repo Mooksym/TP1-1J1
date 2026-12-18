@@ -22,7 +22,7 @@ function creditsLoop() {
 // LORSQUE CLIQUE //
 //----------------//
 function creditsOnClick() {
-  let bClicked = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+  let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
     if (sPageSource === "game") {

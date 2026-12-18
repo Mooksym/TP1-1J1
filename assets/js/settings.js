@@ -65,7 +65,7 @@ function paramDrawMusic() {
   ctx.fillStyle = oPalette.timee2;
   ctx.fillRect(oParamMusicSlider.x, oParamMusicSlider.y, oParamMusicSlider.width, oParamMusicSlider.height);
 
-  let bHover = detectMouse(nMousePosX, nMousePosY, oParamMusicSlider.slider);
+  let bHover = detectMouse(oParamMusicSlider.slider);
   if (bHover || oParamMusicSlider.slider.selected) {
     ctx.fillStyle = oPalette.screen2;
   } else {
@@ -92,7 +92,7 @@ function paramDrawSound() {
   ctx.fillStyle = oPalette.timee2;
   ctx.fillRect(oParamSoundSlider.x, oParamSoundSlider.y, oParamSoundSlider.width, oParamSoundSlider.height);
 
-  let bHover = detectMouse(nMousePosX, nMousePosY, oParamSoundSlider.slider);
+  let bHover = detectMouse(oParamSoundSlider.slider);
   if (bHover || oParamSoundSlider.slider.selected) {
     ctx.fillStyle = oPalette.screen2;
   } else {
@@ -125,7 +125,7 @@ function settingsOnClick() {
 }
 
 function settingsXOnClick() {
-  let bClicked = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+  let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
     if (sPageSource === "game") {
@@ -137,7 +137,7 @@ function settingsXOnClick() {
 }
 
 function settingsMoveMusicSliders() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oParamMusicSlider);
+  let bClicked = detectMouse(oParamMusicSlider);
 
   if (bClicked) {
     oParamMusicSlider.slider.x = nMousePosX - 20;
@@ -145,7 +145,7 @@ function settingsMoveMusicSliders() {
   }
 }
 function settingsMoveSoundSliders() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oParamSoundSlider);
+  let bClicked = detectMouse(oParamSoundSlider);
 
   if (bClicked) {
     oParamSoundSlider.slider.x = nMousePosX - 20;

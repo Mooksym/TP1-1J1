@@ -264,7 +264,7 @@ let oGameGenerator = {
   imageWidth: 114,
   imageHeight: 73,
   error: 0,
-  cost: 50,
+  cost: 0,
 };
 
 //------------------------------------------------------------------------------//
@@ -318,7 +318,7 @@ function gameDrawTimeeDisplay() {
   for (let i = 0; i < oGameTimeeDisplay.pos.length; i++) {
     // Opérateur ternaire =­­> (condition) ? (if true) : (else false)
     // Enseigné par Marc-Alexendre, tuteur du centre d'aide
-    let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oGameTimeeDisplay.pos[i]) : false;
+    let bHover = sGameStatus === "game" ? detectMouse(oGameTimeeDisplay.pos[i]) : false;
 
     if (0 < oGameTimeeDisplay.pos[i].error) {
       ctx.fillStyle = oPalette.screen3;
@@ -354,7 +354,7 @@ function gameDrawUpgrades() {
 
 function gameDrawTimeeInfoDisplay() {
   for (let i = 0; i < oGameTimeeInfoDisplay.pos.length; i++) {
-    let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oGameTimeeInfoDisplay.pos[i]) : false;
+    let bHover = sGameStatus === "game" ? detectMouse(oGameTimeeInfoDisplay.pos[i]) : false;
 
     if (0 < oGameTimeeInfoDisplay.pos[i].error) {
       ctx.fillStyle = oPalette.screen3;
@@ -379,7 +379,7 @@ function gameDrawEnergyDisplay() {
 }
 
 function gameDrawGeneratorDisplay() {
-  let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oGameGenerator) : false;
+  let bHover = sGameStatus === "game" ? detectMouse(oGameGenerator) : false;
 
   if (0 < oGameGenerator.error) {
     ctx.fillStyle = oPalette.screen3;
@@ -412,9 +412,7 @@ function gameDrawGeneratorDisplay() {
 
 function drawGameMenuBar() {
   let bHover =
-    sGameStatus === "game"
-      ? detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height)
-      : false;
+    sGameStatus === "game" ? detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height) : false;
 
   if (bHover) {
     ctx.drawImage(oGameMenuMenuBar.imagePressed, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
@@ -424,7 +422,7 @@ function drawGameMenuBar() {
 }
 
 function gameDrawRedButton() {
-  let bHover = sGameStatus === "game" ? detectMouse(nMousePosX, nMousePosY, oRedButton) : false;
+  let bHover = sGameStatus === "game" ? detectMouse(oRedButton) : false;
 
   if (bHover) {
     ctx.drawImage(oRedButton.imagePressed, oRedButton.x, oRedButton.y, oRedButton.width, oRedButton.height);
@@ -459,11 +457,7 @@ function gameDrawLightning() {
 //---------------------------------//
 function gameEnergyCellHover() {
   if (sGameStatus === "game") {
-    if (
-      detectMouse(nMousePosX, nMousePosY, oGameEnergyCell.aRect[0]) ||
-      detectMouse(nMousePosX, nMousePosY, oGameEnergyCell.aRect[1]) ||
-      detectMouse(nMousePosX, nMousePosY, oGameEnergyCell.aRect[2])
-    ) {
+    if (detectMouse(oGameEnergyCell.aRect[0]) || detectMouse(oGameEnergyCell.aRect[1]) || detectMouse(oGameEnergyCell.aRect[2])) {
     }
   }
 }
@@ -480,7 +474,7 @@ function gameOnClick() {
 }
 
 function gameMenuClickDetect() {
-  let bClicked = detectGameMenuMouse(nMousePosX, nMousePosY, oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
+  let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
     if (sGameStatus === "game") {
@@ -492,11 +486,7 @@ function gameMenuClickDetect() {
 }
 
 function gameEnergyOnClick() {
-  if (
-    detectMouse(nMousePosX, nMousePosY, oGameEnergyCell.aRect[0]) ||
-    detectMouse(nMousePosX, nMousePosY, oGameEnergyCell.aRect[1]) ||
-    detectMouse(nMousePosX, nMousePosY, oGameEnergyCell.aRect[2])
-  ) {
+  if (detectMouse(oGameEnergyCell.aRect[0]) || detectMouse(oGameEnergyCell.aRect[1]) || detectMouse(oGameEnergyCell.aRect[2])) {
     let oLightning = {
       x: nMousePosX - 9,
       y: nMousePosY - 24,
@@ -511,7 +501,7 @@ function gameEnergyOnClick() {
 
 function gameTimeeDisplayOnClick() {
   for (let i = 0; i < oGameTimeeDisplay.pos.length; i++) {
-    let bClicked = detectMouse(nMousePosX, nMousePosY, oGameTimeeDisplay.pos[i]);
+    let bClicked = detectMouse(oGameTimeeDisplay.pos[i]);
 
     if (bClicked) {
       if (oGameTimeeDisplay.pos[i].active) {
@@ -525,7 +515,7 @@ function gameTimeeDisplayOnClick() {
 
 function gameTimeeInfoDisplayOnClick() {
   for (let i = 0; i < oGameTimeeInfoDisplay.pos.length; i++) {
-    let bClicked = detectMouse(nMousePosX, nMousePosY, oGameTimeeInfoDisplay.pos[i]);
+    let bClicked = detectMouse(oGameTimeeInfoDisplay.pos[i]);
 
     if (bClicked) {
       if (oGameTimeeInfoDisplay.pos[i].active) {
@@ -538,7 +528,7 @@ function gameTimeeInfoDisplayOnClick() {
 }
 
 function gameGeneratorOnClick() {
-  let bClicked = detectMouse(nMousePosX, nMousePosY, oGameGenerator);
+  let bClicked = detectMouse(oGameGenerator);
 
   if (bClicked) {
     if (oGameGenerator.cost <= nEnergy) {
