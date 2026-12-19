@@ -259,7 +259,11 @@ function loadPersistanceKeys() {
 
     // Variables de jeu
     nEnergy = oPersistenceKeys.game.nEnergy;
-    oUpgrades = oPersistenceKeys.game.oUpgrades;
+    for (let i = 0; i < oPersistenceKeys.game.oUpgrades.all.length; i++) {
+      oUpgrades.all[i].discovered = oPersistenceKeys.game.oUpgrades.all[i].discovered;
+      oUpgrades.all[i].level = oPersistenceKeys.game.oUpgrades.all[i].level;
+    }
+    oUpgrades.active = oPersistenceKeys.game.oUpgrades.active;
     oGameTimeeDisplay = oPersistenceKeys.game.oGameTimeeDisplay;
     oGameGenerator.cost = oPersistenceKeys.game.oGameGenerator.cost;
 
@@ -279,7 +283,31 @@ function savePersistenceKeys() {
     },
     game: {
       nEnergy: nEnergy,
-      oUpgrades: oUpgrades,
+      oUpgrades: {
+        all: [
+          {
+            discovered: oUpgrades.all[0].discovered,
+            level: oUpgrades.all[0].level,
+          },
+          {
+            discovered: oUpgrades.all[1].discovered,
+            level: oUpgrades.all[1].level,
+          },
+          {
+            discovered: oUpgrades.all[2].discovered,
+            level: oUpgrades.all[2].level,
+          },
+          {
+            discovered: oUpgrades.all[3].discovered,
+            level: oUpgrades.all[3].level,
+          },
+          {
+            discovered: oUpgrades.all[4].discovered,
+            level: oUpgrades.all[4].level,
+          },
+        ],
+        active: oUpgrades.active,
+      },
       oGameTimeeDisplay: oGameTimeeDisplay,
       oGameGenerator: {
         cost: oGameGenerator.cost,
