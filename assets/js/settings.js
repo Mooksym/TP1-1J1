@@ -29,6 +29,14 @@ let oParamSoundSlider = {
   },
 };
 
+let oParamClearSaveButton = {
+  x: 50,
+  y: 510,
+  width: 250,
+  height: 60,
+  scale: 30,
+};
+
 //----------------//
 // INITIALISATION //
 //----------------//
@@ -59,6 +67,7 @@ function settingsLoop() {
 
   paramDrawMusic();
   paramDrawSound();
+  paramDrawClearButton();
 }
 
 function paramDrawMusic() {
@@ -115,6 +124,47 @@ function paramDrawSound() {
   ctx.fillText(`${nSoundVolume * 100}%`, 810, 270);
 }
 
+function paramDrawClearButton() {
+  ctx.font = "20px " + sSansSerif;
+  ctx.fillStyle = oPalette.screen1;
+  ctx.textAlign = "left";
+  ctx.fillText(`${oTrans.paramClear}`, 50, 500);
+
+  let bHover = detectMouse(oParamClearSaveButton);
+
+  if (bHover) {
+    buttonStyle2(
+      oParamClearSaveButton.x,
+      oParamClearSaveButton.y,
+      oParamClearSaveButton.width,
+      oParamClearSaveButton.height,
+      oParamClearSaveButton.scale,
+    );
+
+    ctx.fillStyle = oPalette.screen3;
+    ctx.textAlign = "center";
+    ctx.font = "bold 25px " + sSansSerif;
+    ctx.fillText(
+      oTrans.paramClearButton,
+      oParamClearSaveButton.x + oParamClearSaveButton.width / 2 + 2,
+      oParamClearSaveButton.y + 37 + oParamClearSaveButton.scale / 10,
+    );
+  } else {
+    buttonStyle1(
+      oParamClearSaveButton.x,
+      oParamClearSaveButton.y,
+      oParamClearSaveButton.width,
+      oParamClearSaveButton.height,
+      oParamClearSaveButton.scale,
+    );
+
+    ctx.fillStyle = oPalette.screen1;
+    ctx.textAlign = "center";
+    ctx.font = "bold 25px " + sSansSerif;
+    ctx.fillText(oTrans.paramClearButton, oParamClearSaveButton.x + oParamClearSaveButton.width / 2 + 2, oParamClearSaveButton.y + 37);
+  }
+}
+
 //----------------//
 // LORSQUE CLIQUE //
 //----------------//
@@ -122,6 +172,7 @@ function settingsOnClick() {
   settingsXOnClick();
   settingsMoveMusicSliders();
   settingsMoveSoundSliders();
+  settingsClearButtonOnClick();
 }
 
 function settingsXOnClick() {
@@ -156,6 +207,18 @@ function settingsMoveSoundSliders() {
   }
 }
 
+function settingsClearButtonOnClick() {
+  let bClicked = detectMouse(oParamClearSaveButton);
+
+  if (bClicked) {
+    soundButtonClick();
+    clearSave();
+  }
+}
+
+//----------------//
+// SOURIS APPUYÉE //
+//----------------//
 function settingsSliderOnMouseDown() {
   if (oParamMusicSlider.slider.selected) {
     oParamMusicSlider.slider.x = nMousePosX - 20;
@@ -180,6 +243,9 @@ function settingsSliderOnMouseDown() {
   }
 }
 
+//---------------//
+// SOURIS LACHÉE //
+//---------------//
 function settingsOnMouseUp() {
   oParamMusicSlider.slider.selected = false;
   oParamSoundSlider.slider.selected = false;

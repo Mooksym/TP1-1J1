@@ -358,6 +358,69 @@ function savePersistenceKeys() {
   localStorage.setItem("timergiaPersistenceKeys", JSON.stringify(oPersistenceKeys));
 }
 
+function clearSave() {
+  // let oPersistenceKeysJson = localStorage.getItem("timergiaPersistenceKeys");
+  // let oPersistenceKeys = JSON.parse(oPersistenceKeysJson);
+
+  // Variables de jeu
+  nEnergy = 0;
+  for (let i = 0; i < oUpgrades.all.length; i++) {
+    oUpgrades.all[i].discovered = false;
+    oUpgrades.all[i].level = 0;
+  }
+  oUpgrades.active = [];
+  oGameTimeeDisplay = {
+    pos: [
+      {
+        x: 0,
+        y: 74,
+        imageX: 15,
+        imageY: 84,
+        width: 156,
+        height: 120,
+        active: false,
+        error: 0,
+        cost: 0,
+        animTime: 0,
+      },
+      {
+        x: 0,
+        y: 248,
+        imageX: 15,
+        imageY: 258,
+        width: 156,
+        height: 120,
+        active: false,
+        error: 0,
+        cost: 1000,
+        animTime: 0,
+      },
+      {
+        x: 0,
+        y: 420,
+        imageX: 15,
+        imageY: 430,
+        width: 156,
+        height: 120,
+        active: false,
+        error: 0,
+        cost: 10000,
+        animTime: 0,
+      },
+    ],
+    imageWidth: 128,
+    imageHeight: 85,
+    height: 85,
+  };
+  oGameGenerator.cost = 50;
+
+  // Variables du générateur
+  nGambleAmount = 0;
+
+  localStorage.removeItem("timergiaPersistenceKeys");
+  console.log("Cleared save");
+}
+
 // Fonction qui met à jour le volumes des différents éléments sonores au début de la partie et lorsque les volumes changes
 function soundsUpdateVolumes() {
   oSoundBackground.volume = nMusicVolume;

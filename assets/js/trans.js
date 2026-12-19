@@ -12,6 +12,8 @@ function loadTranslations(lang) {
     translator2: "davthegl1tchy0ne",
     paramMusic: "Musique :",
     paramSound: "Effets sonores :",
+    paramClear: "Supprimer la sauvegarde?",
+    paramClearButton: "Supprimer",
     timee: [
       {
         name: "TIM-EE Mauve",
@@ -58,6 +60,8 @@ function loadTranslations(lang) {
     oTrans.translator2 = "davthegl1tchy0ne";
     oTrans.paramMusic = "Music:";
     oTrans.paramSound = "Sound:";
+    oTrans.paramClear = "Delete the save?";
+    oTrans.paramClearButton = "Delete";
     // TIM-EE
     oTrans.timee[0].name = "Purple TIM-EE";
     oTrans.timee[0].desc = "Passive generation";
