@@ -183,11 +183,11 @@ function genGamble() {
         case "green":
           // Tu as pas plus de chance après le lvl 50. Non le joueur ne le sait pas >:D
           if (oUpgrades.all[nID].level != 50) {
-            nLuckBoost = (oUpgrades.all[nID].level + 1) * 0.5;
+            nLuckBoost = (oUpgrades.all[nID].level + 1) * 2;
           }
           break;
         case "golden":
-          nGlobalMultiplier = (oUpgrades.all[nID].level + 1) * 0.5;
+          nGlobalMultiplier = (oUpgrades.all[nID].level + 1) * 2;
           break;
       }
     }
