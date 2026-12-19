@@ -525,7 +525,7 @@ function buttonStyle2(x, y, width, height, scale) {
 // Prends un nombre en paramêtre, pour chaque 10³ la fonction lui mets une abbréviation différente. Retourne un string avec le nombre formatté.
 function formatBigNumber(number) {
   if (number < 1000) {
-    shownNumber = number;
+    shownNumber = number.toPrecision(3);
   } else if (number < 1000000) {
     shownNumber = (number / 1000).toPrecision(3) + "k";
   } else if (number < 1000000000) {

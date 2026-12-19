@@ -521,7 +521,7 @@ function gameUpgrades() {
 
 function gameUpgradePurple() {
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
-  nLevel = oUpgrades.all.find((x) => x.name === "purple").level;
+  let nLevel = oUpgrades.all.find((x) => x.name === "purple").level;
 
   if (nTimer1Sec % 60 === 1) {
     nEnergy += (nLevel + 1) * nGlobalMultiplier;
@@ -537,7 +537,7 @@ function gameUpgradeBlue() {
       width: 41,
       height: 75,
       life: 60,
-      amount: (1 + nClickBoost) * nGlobalMultiplier,
+      amount: 0,
       color: oPalette.timee2,
     };
 
@@ -603,11 +603,13 @@ function gameRainOnClick() {
     let bClicked = detectMouse(oLightningsRain.lightnings[i]);
 
     if (bClicked) {
+      let nLevel = oUpgrades.all.find((x) => x.name === "blue").level;
+
       let aquiredEffect = {
         x: nMousePosX,
         y: nMousePosY + 3,
         life: 60,
-        amount: 5 * (1 + nClickBoost) * nGlobalMultiplier,
+        amount: (5 + nLevel) * (1 + nClickBoost) * nGlobalMultiplier,
       };
       aEnergyAquired.push(aquiredEffect);
 
