@@ -1,6 +1,5 @@
 function loadTranslations(lang) {
   let oTrans = {
-    lang: "fr",
     credit: "Crédits",
     menuPlay: "Jouer",
     menuSetting: "Paramètres",
@@ -67,15 +66,16 @@ function loadTranslations(lang) {
     oTrans.timee[2].name = "Green TIM-EE";
     oTrans.timee[2].desc = "More luck";
     oTrans.timee[3].name = "Blue TIM-EE";
-    oTrans.timee[4].desc = "Activates the energy rain";
-    oTrans.timee[5].name = "Golden TIM-EE";
-    oTrans.timee[5].desc = "Global multiplier";
+    oTrans.timee[3].desc = "Activates the energy rain";
+    oTrans.timee[4].name = "Golden TIM-EE";
+    oTrans.timee[4].desc = "Global multiplier";
     // Inventaire
     oTrans.inventory.active = "Active :";
     oTrans.inventory.level = "Level :";
     // Générateur
     oTrans.gen.ask = "Activate generator?";
   } else if (lang == "fr") {
+    oTrans.lang = "fr";
   } else if (lang == "ru") {
     oTrans.lang = "ru";
     oTrans.credit = "Титры";
