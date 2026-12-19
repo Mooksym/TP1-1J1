@@ -306,6 +306,25 @@ function loadPersistanceKeys() {
 
     // Variables du générateur
     nGambleAmount = oPersistenceKeys.gen.nGambleAmount;
+
+    // Mets à jour les boost
+    for (let i = 0; i < oUpgrades.all.length; i++)
+      if (oUpgrades.active.find((x) => x.id === i)) {
+        switch (oUpgrades.all[i].name) {
+          case "torquoise":
+            nClickBoost = oUpgrades.all[i].level + 1;
+            break;
+          case "green":
+            // Tu as pas plus de chance après le lvl 50. Non le joueur ne le sait pas >:D
+            if (oUpgrades.all[i].level != 50) {
+              nLuckBoost = (oUpgrades.all[i].level + 1) * 0.5;
+            }
+            break;
+          case "golden":
+            nGlobalMultiplier = (oUpgrades.all[i].level + 1) * 0.5;
+            break;
+        }
+      }
   }
 }
 

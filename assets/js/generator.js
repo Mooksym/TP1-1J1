@@ -79,7 +79,7 @@ function genDrawButtons() {
 }
 
 function genDrawText() {
-  ctx.fillStyle = oPalette.timee2;
+  ctx.fillStyle = oPalette.screen1;
   ctx.textAlign = "center";
   ctx.font = `25px ${sSansSerif}`;
   ctx.fillText(`${oTrans.gen.ask}`, 450, 370);
