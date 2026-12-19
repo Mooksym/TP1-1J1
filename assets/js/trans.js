@@ -59,7 +59,22 @@ function loadTranslations(lang) {
     oTrans.translator2 = "davthegl1tchy0ne";
     oTrans.paramMusic = "Music:";
     oTrans.paramSound = "Sound:";
+    // TIM-EE
+    oTrans.timee[0].name = "Purple TIM-EE";
+    oTrans.timee[0].desc = "Passive generation";
+    oTrans.timee[1].name = "Torquoise TIM-EE";
+    oTrans.timee[1].desc = "More energy per click";
+    oTrans.timee[2].name = "Green TIM-EE";
+    oTrans.timee[2].desc = "More luck";
+    oTrans.timee[3].name = "Blue TIM-EE";
+    oTrans.timee[4].desc = "Activates the energy rain";
+    oTrans.timee[5].name = "Golden TIM-EE";
+    oTrans.timee[5].desc = "Global multiplier";
+    // Inventaire
     oTrans.inventory.active = "Active :";
+    oTrans.inventory.level = "Level :";
+    // Générateur
+    oTrans.gen.ask = "Activate generator?";
   } else if (lang == "fr") {
   } else if (lang == "ru") {
     oTrans.lang = "ru";
