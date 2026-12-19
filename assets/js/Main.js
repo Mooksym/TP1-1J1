@@ -359,9 +359,6 @@ function savePersistenceKeys() {
 }
 
 function clearSave() {
-  // let oPersistenceKeysJson = localStorage.getItem("timergiaPersistenceKeys");
-  // let oPersistenceKeys = JSON.parse(oPersistenceKeysJson);
-
   // Variables de jeu
   nEnergy = 0;
   for (let i = 0; i < oUpgrades.all.length; i++) {
@@ -430,6 +427,11 @@ function soundsUpdateVolumes() {
 
   oSoundElectricity1.volume = nSoundVolume;
   oSoundElectricity2.volume = nSoundVolume;
+  oSoundElectricity3.volume = nSoundVolume;
+  oSoundElectricity4.volume = nSoundVolume;
+  oSoundElectricity5.volume = nSoundVolume;
+  oSoundElectricity6.volume = nSoundVolume;
+  oSoundElectricity7.volume = nSoundVolume;
 
   if (bMuted) {
     oSoundBackground.volume = 0;
