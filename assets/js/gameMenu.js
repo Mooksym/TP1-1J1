@@ -190,6 +190,7 @@ function gameMenuQuitOnClick() {
   let bClicked = detectMouse(oGameMenuMenuButton);
 
   if (bClicked) {
+    savePersistenceKeys();
     sGameStatus = "menu";
   }
 }

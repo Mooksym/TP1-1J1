@@ -234,13 +234,63 @@ window.addEventListener("load", init);
 function init() {
   menuInit();
   settingsInit();
+  loadPersistanceKeys();
   oCanvas.addEventListener("click", onClick);
   oCanvas.addEventListener("mousemove", onMouseMove);
   window.addEventListener("mousedown", onMouseDown);
   window.addEventListener("mouseup", onMouseUp);
   window.addEventListener("keyup", onKeyUp);
 
+  setInterval(savePersistenceKeys, 60000);
   setInterval(globalLoop, 1000 / 60);
+}
+
+function loadPersistanceKeys() {
+  let oPersistenceKeysJson = localStorage.getItem("timergiaPersistenceKeys");
+
+  if (oPersistenceKeysJson !== null) {
+    let oPersistenceKeys = JSON.parse(oPersistenceKeysJson);
+
+    // Variables principales
+    bMuted = oPersistenceKeys.main.bMuted;
+    nMusicVolume = oPersistenceKeys.main.nMusicVolume;
+    nSoundVolume = oPersistenceKeys.main.nSoundVolume;
+    lang = oPersistenceKeys.main.lang;
+
+    // Variables de jeu
+    nEnergy = oPersistenceKeys.game.nEnergy;
+    oUpgrades = oPersistenceKeys.game.oUpgrades;
+    oGameTimeeDisplay = oPersistenceKeys.game.oGameTimeeDisplay;
+    oGameGenerator.cost = oPersistenceKeys.game.oGameGenerator.cost;
+
+    // Variables du générateur
+    nGambleAmount = oPersistenceKeys.gen.nGambleAmount;
+  }
+}
+
+function savePersistenceKeys() {
+  // CLÉES DE PERSISTANCES
+  let oPersistenceKeys = {
+    main: {
+      bMuted: bMuted,
+      nMusicVolume: nMusicVolume,
+      nSoundVolume: nSoundVolume,
+      lang: lang,
+    },
+    game: {
+      nEnergy: nEnergy,
+      oUpgrades: oUpgrades,
+      oGameTimeeDisplay: oGameTimeeDisplay,
+      oGameGenerator: {
+        cost: oGameGenerator.cost,
+      },
+    },
+    gen: {
+      nGambleAmount: nGambleAmount,
+    },
+  };
+
+  localStorage.setItem("timergiaPersistenceKeys", JSON.stringify(oPersistenceKeys));
 }
 
 // BOUCLE GLOBALE
