@@ -1,9 +1,11 @@
+// NOTE: Le cour s'appelle animation et interactivité en jeu.. Des menus c'est pas mal ça non-?
+
 // Constante pour un accès facile au canvas et au contexte 2D
 const oCanvas = document.getElementById("canvas");
 const ctx = oCanvas.getContext("2d");
 
 // Déclare l'état de jeu, utilisé par les fonctions principales pour activer les différentes fonctionnalitées du jeu
-let sGameStatus = "game"; // Valeurs possibles: menu, game, inventory, gen, gameMenu, settings
+let sGameStatus = "menu"; // Valeurs possibles: menu, game, inventory, gen, gameMenu, settings
 
 // Fonction utilisé par les menus accessible de plusieurs endroits comme les crédits ou les paramêtres
 let sPageSource; // "menu", "game"
@@ -361,7 +363,6 @@ function onKeyUp(event) {
 function onMouseMove(event) {
   nMousePosX = event.offsetX;
   nMousePosY = event.offsetY;
-
   if (bMouseDown) {
     settingsSliderOnMouseDown();
   }

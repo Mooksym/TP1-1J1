@@ -1,11 +1,13 @@
 //------------------//
 // VARIABLES DE JEU //
 //------------------//
-nEnergy = 0;
+let nEnergy = 0;
 
-nGlobalMultiplier = 1;
+let nGlobalMultiplier = 1;
+let nClickBoost = 0;
+let nLuckBoost = 0;
 
-nClickBoost = 0;
+let nTimer1Sec = 60;
 
 //---------------//
 // AMÉLIORATIONS //
@@ -24,15 +26,6 @@ let oUpgrades = {
       animTime: 0,
     },
     {
-      name: "green",
-      discovered: false,
-      level: 0,
-      rarity: "common",
-      image: new Image(),
-      src: "./assets/img/timees/green.svg",
-      animTime: 0,
-    },
-    {
       name: "torquoise",
       discovered: false,
       level: 0,
@@ -42,6 +35,15 @@ let oUpgrades = {
       animTime: 0,
     },
     // Rares
+    {
+      name: "green",
+      discovered: false,
+      level: 0,
+      rarity: "rare",
+      image: new Image(),
+      src: "./assets/img/timees/green.svg",
+      animTime: 0,
+    },
     {
       name: "blue",
       discovered: false,
@@ -62,8 +64,7 @@ let oUpgrades = {
       animTime: 0,
     },
   ],
-  unlocked: [],
-  active: [{}],
+  active: [],
 };
 for (let i = 0; i < oUpgrades.all.length; i++) {
   oUpgrades.all[i].image.src = oUpgrades.all[i].src;
@@ -78,12 +79,14 @@ oNa.src = "./assets/img/na.webp";
 let oGameUI = new Image();
 oGameUI.src = "./assets/img/game_ui.webp";
 
-let oLightnings = {
+let oLightningsRain = {
   lightnings: [],
   image: new Image(),
   src: "./assets/img/lightning.svg",
 };
-oLightnings.image.src = oLightnings.src;
+oLightningsRain.image.src = oLightningsRain.src;
+
+let aEnergyAquired = [];
 
 let oGameEnergyCell = {
   aRect: [
@@ -187,8 +190,10 @@ let oGameTimeeDisplay = {
       imageY: 84,
       width: 156,
       height: 120,
-      active: true,
+      active: false,
       error: 0,
+      cost: 0,
+      animTime: 0,
     },
     {
       x: 0,
@@ -199,6 +204,8 @@ let oGameTimeeDisplay = {
       height: 120,
       active: false,
       error: 0,
+      cost: 1000,
+      animTime: 0,
     },
     {
       x: 0,
@@ -209,6 +216,8 @@ let oGameTimeeDisplay = {
       height: 120,
       active: false,
       error: 0,
+      cost: 10000,
+      animTime: 0,
     },
   ],
   imageWidth: 128,
@@ -275,6 +284,12 @@ let oGameGenerator = {
 function gameLoop() {
   gameDisplay();
   gameEnergyCellHover();
+  gameUpgrades();
+
+  nTimer1Sec--;
+  if (nTimer1Sec < 0) {
+    nTimer1Sec = 60;
+  }
 }
 
 function gameDisplay() {
@@ -296,13 +311,12 @@ function gameDisplay() {
 
   gameDrawRedButton();
 
-  gameDrawLightning();
+  gameDrawCollectEffect();
 
   let sShownEnergy = formatBigNumber(nEnergy);
   ctx.font = `25px ${sSegment}`;
   ctx.fillStyle = oPalette.timee2;
   ctx.textAlign = "right";
-  ctx.textBaseline = "bottom";
   ctx.fillText(sShownEnergy, 883, 38);
 }
 
@@ -341,10 +355,11 @@ function gameDrawUpgrades() {
       y: 85 + rows * 174,
     };
 
-    // FIXME: Remplacer par oGameTimeeDisplay
-    if (oUpgrades.active[nID]) {
-      if (oUpgrades.active[nID].id) {
-        ctx.drawImage(oUpgrades.all[oUpgrades.active[nID].id].image, oPos.x, oPos.y, 128, 85);
+    if (oGameTimeeDisplay.pos[nID].active) {
+      if (oUpgrades.active[nID].active) {
+        let nOffset = smoothAnimation(4, oGameTimeeDisplay.pos[nID], 240);
+
+        ctx.drawImage(oUpgrades.all[oUpgrades.active[nID].id].image, oPos.x, oPos.y + nOffset, 128, 85);
       }
     } else {
       ctx.drawImage(oNa, oPos.x, oPos.y, 128, 85);
@@ -354,7 +369,7 @@ function gameDrawUpgrades() {
 
 function gameDrawTimeeInfoDisplay() {
   for (let i = 0; i < oGameTimeeInfoDisplay.pos.length; i++) {
-    let bHover = sGameStatus === "game" ? detectMouse(oGameTimeeInfoDisplay.pos[i]) : false;
+    let bHover = sGameStatus === "game" && !oGameTimeeDisplay.pos[i].active ? detectMouse(oGameTimeeInfoDisplay.pos[i]) : false;
 
     if (0 < oGameTimeeInfoDisplay.pos[i].error) {
       ctx.fillStyle = oPalette.screen3;
@@ -371,6 +386,30 @@ function gameDrawTimeeInfoDisplay() {
       oGameTimeeInfoDisplay.pos[i].width,
       oGameTimeeInfoDisplay.pos[i].height,
     );
+
+    if (oGameTimeeDisplay.pos[i].active) {
+    } else {
+      nDisplayCost = formatBigNumber(oGameTimeeDisplay.pos[i].cost);
+
+      ctx.font = `15px ${sSegment}`;
+      ctx.fillStyle = oPalette.timee2;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(
+        nDisplayCost,
+        oGameTimeeInfoDisplay.pos[i].x + oGameTimeeInfoDisplay.pos[i].width - 50,
+        oGameTimeeInfoDisplay.pos[i].y + oGameTimeeInfoDisplay.pos[i].height / 2,
+      );
+      ctx.textBaseline = "bottom";
+
+      ctx.drawImage(
+        oLightningsRain.image,
+        oGameTimeeInfoDisplay.pos[i].x + oGameTimeeInfoDisplay.pos[i].width - 46,
+        oGameTimeeInfoDisplay.pos[i].y + 4,
+        11,
+        19,
+      );
+    }
   }
 }
 
@@ -396,13 +435,15 @@ function gameDrawGeneratorDisplay() {
 
   ctx.fillStyle = oPalette.timee2;
   ctx.textAlign = "center";
+  ctx.font = `25px ${sSegment}`;
   ctx.textBaseline = "middle";
   ctx.fillText(`${sShownEnergy}ㅤ`, oGameGenerator.imageX + oGameGenerator.imageWidth / 2, oGameGenerator.imageY + oGameGenerator.imageHeight / 2);
+  ctx.textBaseline = "bottom";
 
   let nOffset = sShownEnergy.length * 5.5;
 
   ctx.drawImage(
-    oLightnings.image,
+    oLightningsRain.image,
     oGameGenerator.imageX + oGameGenerator.imageWidth / 2 + nOffset,
     oGameGenerator.imageY + oGameGenerator.imageHeight / 2 - 13,
     13,
@@ -431,23 +472,20 @@ function gameDrawRedButton() {
   }
 }
 
-function gameDrawLightning() {
-  for (let i = 0; i < oLightnings.lightnings.length; i++) {
-    ctx.globalAlpha = oLightnings.lightnings[i].life / 60;
-    ctx.drawImage(
-      oLightnings.image,
-      oLightnings.lightnings[i].x,
-      oLightnings.lightnings[i].y,
-      oLightnings.lightnings[i].width,
-      oLightnings.lightnings[i].height,
-    );
+function gameDrawCollectEffect() {
+  for (let i = 0; i < aEnergyAquired.length; i++) {
+    ctx.globalAlpha = aEnergyAquired[i].life / 60;
+    ctx.font = `bold 15px ${sSegment}`;
+    ctx.textAlign = "center";
+    ctx.fillStyle = oPalette.timee3;
+    ctx.fillText(`+${aEnergyAquired[i].amount}`, aEnergyAquired[i].x, aEnergyAquired[i].y);
     ctx.globalAlpha = 1;
 
-    oLightnings.lightnings[i].y--;
+    aEnergyAquired[i].y--;
 
-    oLightnings.lightnings[i].life--;
-    if (oLightnings.lightnings[i].life <= 0) {
-      oLightnings.lightnings.splice(i, 1);
+    aEnergyAquired[i].life--;
+    if (aEnergyAquired[i].life <= 0) {
+      aEnergyAquired.splice(i, 1);
     }
   }
 }
@@ -462,12 +500,74 @@ function gameEnergyCellHover() {
   }
 }
 
+//---------------//
+// AMÉLIORATIONS //
+//---------------//
+// Script qui gères les différentes améliorations
+function gameUpgrades() {
+  for (let i = 0; i < oUpgrades.active.length; i++) {
+    if (oUpgrades.all[oUpgrades.active[i].id]) {
+      switch (oUpgrades.all[oUpgrades.active[i].id].name) {
+        case "purple":
+          gameUpgradePurple();
+          break;
+        case "blue":
+          gameUpgradeBlue();
+          break;
+      }
+    }
+  }
+}
+
+function gameUpgradePurple() {
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
+  nLevel = oUpgrades.all.find((x) => x.name === "purple").level;
+
+  if (nTimer1Sec % 60 === 1) {
+    nEnergy += (nLevel + 1) * nGlobalMultiplier;
+  }
+}
+
+function gameUpgradeBlue() {
+  nRngRain = Math.floor(Math.random() * 6);
+  if (nTimer1Sec % 60 === 1 && nRngRain === 5) {
+    let aquiredEffect = {
+      x: Math.floor(Math.random() * 450 + 200),
+      y: -50,
+      width: 41,
+      height: 75,
+      life: 60,
+      amount: (1 + nClickBoost) * nGlobalMultiplier,
+      color: oPalette.timee2,
+    };
+
+    oLightningsRain.lightnings.push(aquiredEffect);
+  }
+
+  for (let i = 0; i < oLightningsRain.lightnings.length; i++) {
+    oLightningsRain.lightnings[i].y++;
+
+    ctx.drawImage(
+      oLightningsRain.image,
+      oLightningsRain.lightnings[i].x,
+      oLightningsRain.lightnings[i].y,
+      oLightningsRain.lightnings[i].width,
+      oLightningsRain.lightnings[i].height,
+    );
+
+    if (oLightningsRain.lightnings[i].y >= 600) {
+      oLightningsRain.lightnings.splice(i, 1);
+    }
+  }
+}
+
 //----------------//
 // LORSQUE CLIQUE //
 //----------------//
 function gameOnClick() {
   gameMenuClickDetect();
   gameEnergyOnClick();
+  gameRainOnClick();
   gameTimeeDisplayOnClick();
   gameTimeeInfoDisplayOnClick();
   gameGeneratorOnClick();
@@ -487,15 +587,34 @@ function gameMenuClickDetect() {
 
 function gameEnergyOnClick() {
   if (detectMouse(oGameEnergyCell.aRect[0]) || detectMouse(oGameEnergyCell.aRect[1]) || detectMouse(oGameEnergyCell.aRect[2])) {
-    let oLightning = {
-      x: nMousePosX - 9,
-      y: nMousePosY - 24,
-      width: 18,
-      height: 33,
+    let aquiredEffect = {
+      x: nMousePosX,
+      y: nMousePosY + 3,
       life: 60,
+      amount: (1 + nClickBoost) * nGlobalMultiplier,
     };
-    oLightnings.lightnings.push(oLightning);
-    nEnergy++;
+    aEnergyAquired.push(aquiredEffect);
+    nEnergy += (1 + nClickBoost) * nGlobalMultiplier;
+  }
+}
+
+function gameRainOnClick() {
+  for (let i = 0; i < oLightningsRain.lightnings.length; i++) {
+    let bClicked = detectMouse(oLightningsRain.lightnings[i]);
+
+    if (bClicked) {
+      let aquiredEffect = {
+        x: nMousePosX,
+        y: nMousePosY + 3,
+        life: 60,
+        amount: 5 * (1 + nClickBoost) * nGlobalMultiplier,
+      };
+      aEnergyAquired.push(aquiredEffect);
+
+      nEnergy += 5 * (1 + nClickBoost) * nGlobalMultiplier;
+
+      oLightningsRain.lightnings.splice(i, 1);
+    }
   }
 }
 
@@ -515,11 +634,13 @@ function gameTimeeDisplayOnClick() {
 
 function gameTimeeInfoDisplayOnClick() {
   for (let i = 0; i < oGameTimeeInfoDisplay.pos.length; i++) {
-    let bClicked = detectMouse(oGameTimeeInfoDisplay.pos[i]);
+    let bClicked = !oGameTimeeDisplay.pos[i].active ? detectMouse(oGameTimeeInfoDisplay.pos[i]) : false;
 
     if (bClicked) {
-      if (oGameTimeeInfoDisplay.pos[i].active) {
-        sGameStatus = "inventory";
+      if (nEnergy >= oGameTimeeDisplay.pos[i].cost) {
+        oGameTimeeDisplay.pos[i].active = true;
+        oUpgrades.active.push({});
+        nEnergy -= oGameTimeeDisplay.pos[i].cost;
       } else {
         oGameTimeeInfoDisplay.pos[i].error = 30;
       }

@@ -19,12 +19,12 @@ function loadTranslations(lang) {
         desc: "Génération passive",
       },
       {
-        name: "TIM-EE Vert",
-        desc: "Plus de chance",
-      },
-      {
         name: "TIM-EE Turquoise",
         desc: "Plus d'énergie chaque click",
+      },
+      {
+        name: "TIM-EE Vert",
+        desc: "Plus de chance",
       },
       {
         name: "TIM-EE Bleu",
@@ -37,6 +37,10 @@ function loadTranslations(lang) {
     ],
     inventory: {
       active: "Actifs :",
+      level: "Niveau :",
+    },
+    gen: {
+      ask: `Lancer le générateur?`,
     },
   };
 
