@@ -197,7 +197,7 @@ function genGamble() {
 function genGambleEnd() {
   sGameStatus = "game";
   nGambleAmount++;
-  // oGameGenerator.cost += 50;
+  oGameGenerator.cost += 50;
   oGenTimee.id = -1;
 }
 
