@@ -185,6 +185,7 @@ function inventoryAddOnClick() {
         nID < oUpgrades.all.length && oUpgrades.all[nID].discovered && !oUpgrades.active.some((x) => x.id === nID) ? detectMouse(oSlot) : false;
 
       if (bClicked) {
+        soundButtonClick();
         if (oUpgrades.active[0] && !oUpgrades.active[0].active) {
           oUpgrades.active[0].id = nID;
           oUpgrades.active[0].active = true;
@@ -226,6 +227,7 @@ function inventoryRemoveOnClick() {
 
     let bClicked = rows < oUpgrades.active.length ? detectMouse(oSlot) : false;
     if (bClicked && oUpgrades.active[rows].active) {
+      soundButtonClick();
       switch (oUpgrades.all[oUpgrades.active[rows].id].name) {
         case "torquoise":
           nClickBoost = 0;
@@ -248,6 +250,7 @@ function inventoryQuitOnClick() {
   let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
+    soundButtonClick();
     sGameStatus = "game";
   }
 }

@@ -25,6 +25,7 @@ function creditsOnClick() {
   let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
+    soundButtonClick();
     if (sPageSource === "game") {
       sGameStatus = "gameMenu";
     } else {

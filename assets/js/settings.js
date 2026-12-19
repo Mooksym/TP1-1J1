@@ -128,6 +128,7 @@ function settingsXOnClick() {
   let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
+    soundButtonClick();
     if (sPageSource === "game") {
       sGameStatus = "gameMenu";
     } else {
@@ -140,6 +141,7 @@ function settingsMoveMusicSliders() {
   let bClicked = detectMouse(oParamMusicSlider);
 
   if (bClicked) {
+    soundButtonClick();
     oParamMusicSlider.slider.x = nMousePosX - 20;
     nMusicVolume = Math.round((oParamMusicSlider.slider.x + 20 - oParamMusicSlider.x) / 40) / 10;
   }
@@ -148,6 +150,7 @@ function settingsMoveSoundSliders() {
   let bClicked = detectMouse(oParamSoundSlider);
 
   if (bClicked) {
+    soundButtonClick();
     oParamSoundSlider.slider.x = nMousePosX - 20;
     nSoundVolume = Math.round((oParamSoundSlider.slider.x + 20 - oParamSoundSlider.x) / 40) / 10;
   }
@@ -162,6 +165,7 @@ function settingsSliderOnMouseDown() {
       oParamMusicSlider.slider.x = oParamMusicSlider.x + oParamMusicSlider.width - 20;
     }
     nMusicVolume = Math.round((oParamMusicSlider.slider.x + 20 - oParamMusicSlider.x) / 40) / 10;
+    soundsUpdateVolumes();
   }
 
   if (oParamSoundSlider.slider.selected) {
@@ -172,6 +176,7 @@ function settingsSliderOnMouseDown() {
       oParamSoundSlider.slider.x = oParamSoundSlider.x + oParamSoundSlider.width - 20;
     }
     nSoundVolume = Math.round((oParamSoundSlider.slider.x + 20 - oParamSoundSlider.x) / 40) / 10;
+    soundsUpdateVolumes();
   }
 }
 

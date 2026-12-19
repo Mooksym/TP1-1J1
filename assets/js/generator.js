@@ -110,6 +110,7 @@ function genButtonYesOnClick() {
   let bClicked = !bGenGamble && oGenTimee.id === -1 ? detectMouse(oGenYesButton) : false;
 
   if (bClicked) {
+    soundButtonClick();
     bGenGamble = true;
     nGambleAniPos = 20;
     nEnergy -= oGameGenerator.cost;
@@ -120,6 +121,7 @@ function genButtonNoOnClick() {
   let bClicked = !bGenGamble ? detectMouse(oGenNoButton) : false;
 
   if (bClicked) {
+    soundButtonClick();
     sGameStatus = "game";
   }
 }
@@ -128,6 +130,7 @@ function genQuitOnClick() {
   let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
+    soundButtonClick();
     sGameStatus = "game";
   }
 }

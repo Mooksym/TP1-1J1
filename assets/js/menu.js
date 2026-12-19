@@ -31,6 +31,12 @@ function menuInit() {
   oMenuTimEE.image.src = oMenuTimEE.src;
   oMenuPlayButton.x = (oCanvas.width / 3) * 2 - oMenuPlayButton.width / 2;
   oMenuSettingButton.x = (oCanvas.width / 3) * 2 - oMenuSettingButton.width / 2;
+
+  if (!bMuted) {
+    oMuteButton.image.src = oMuteButton.src;
+  } else {
+    oMuteButton.image.src = oMuteButton.srcMuted;
+  }
 }
 function menuLoop() {
   ctx.drawImage(oGameBg, 0, 0);
@@ -135,17 +141,22 @@ function menuOnCick() {
 
   detectPlayClick();
   menuSettingOnClick();
+  oSoundBackground.play();
 }
 
 function detectMuteClick() {
   let bMuteClicked = detectMouse(oMuteButton);
 
   if (bMuteClicked && !bMuted) {
+    soundButtonClick();
     oMuteButton.image.src = oMuteButton.srcMuted;
     bMuted = true;
+    soundsUpdateVolumes();
   } else if (bMuteClicked && bMuted) {
+    soundButtonClick();
     oMuteButton.image.src = oMuteButton.src;
     bMuted = false;
+    soundsUpdateVolumes();
   }
 }
 
@@ -153,10 +164,13 @@ function detectTransClick() {
   let bTransClicked = detectMouse(oTransButton);
 
   if (bTransClicked && lang === "fr") {
+    soundButtonClick();
     lang = "en";
   } else if (bTransClicked && lang === "en") {
+    soundButtonClick();
     lang = "ru";
   } else if (bTransClicked && lang === "ru") {
+    soundButtonClick();
     lang = "fr";
   }
   oTrans = loadTranslations(lang);
@@ -166,6 +180,7 @@ function menuCreditsOnClick() {
   let bClicked = detectMouse(oCreditButton);
 
   if (bClicked) {
+    soundButtonClick();
     sGameStatus = "credits";
     sPageSource = "menu";
   }
@@ -175,6 +190,7 @@ function detectPlayClick() {
   let bPlayClicked = detectMouse(oMenuPlayButton);
 
   if (bPlayClicked) {
+    soundButtonClick();
     sGameStatus = "game";
   }
 }
@@ -183,6 +199,7 @@ function menuSettingOnClick() {
   let bClicked = detectMouse(oMenuSettingButton);
 
   if (bClicked) {
+    soundButtonClick();
     sGameStatus = "settings";
     sPageSource = "menu";
   }

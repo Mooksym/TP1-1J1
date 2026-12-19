@@ -190,6 +190,7 @@ function gameMenuQuitOnClick() {
   let bClicked = detectMouse(oGameMenuMenuButton);
 
   if (bClicked) {
+    soundButtonClick();
     savePersistenceKeys();
     sGameStatus = "menu";
   }
@@ -198,6 +199,7 @@ function gameMenuSettingOnClick() {
   let bClicked = detectMouse(oGameMenuSettingButton);
 
   if (bClicked) {
+    soundButtonClick();
     sGameStatus = "settings";
     sPageSource = "game";
   }
@@ -207,11 +209,14 @@ function gameMenuDetectMuteClick() {
   let bClicked = detectMouse(oGameMenuMuteButton);
 
   if (bClicked && !bMuted) {
+    soundButtonClick();
     oMuteButton.image.src = oMuteButton.srcMuted;
     bMuted = true;
+    soundsUpdateVolumes();
   } else if (bClicked && bMuted) {
     oMuteButton.image.src = oMuteButton.src;
     bMuted = false;
+    soundsUpdateVolumes();
   }
 }
 
@@ -219,10 +224,13 @@ function gameMenuDetectTransClick() {
   let bClicked = detectMouse(oGameMenuTransButton);
 
   if (bClicked && lang === "fr") {
+    soundButtonClick();
     lang = "en";
   } else if (bClicked && lang === "en") {
+    soundButtonClick();
     lang = "ru";
   } else if (bClicked && lang === "ru") {
+    soundButtonClick();
     lang = "fr";
   }
   oTrans = loadTranslations(lang);
@@ -232,6 +240,7 @@ function gameMenuCreditsOnClick() {
   let bClicked = detectMouse(oGameMenuCreditButton);
 
   if (bClicked) {
+    soundButtonClick();
     sGameStatus = "credits";
     sPageSource = "game";
   }

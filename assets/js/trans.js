@@ -6,7 +6,7 @@ function loadTranslations(lang) {
     gameMenuQuit: "Quitter",
     coder: "Code par : Justin Boissonneault",
     asseter: "Ressources par : Justin Boissonneault",
-    mather: "Traductions par :",
+    mather: "Aide mathématique par : Stéphane Delattre",
     translator: "Translation by:",
     translator1: "Justin Boissonneault",
     translator2: "davthegl1tchy0ne",

@@ -577,6 +577,7 @@ function gameMenuClickDetect() {
   let bClicked = detectGameMenuMouse(oGameMenuMenuBar.x, oGameMenuMenuBar.y, oGameMenuMenuBar.width, oGameMenuMenuBar.height);
 
   if (bClicked) {
+    soundButtonClick();
     if (sGameStatus === "game") {
       sGameStatus = "gameMenu";
     } else {
@@ -587,6 +588,7 @@ function gameMenuClickDetect() {
 
 function gameEnergyOnClick() {
   if (detectMouse(oGameEnergyCell.aRect[0]) || detectMouse(oGameEnergyCell.aRect[1]) || detectMouse(oGameEnergyCell.aRect[2])) {
+    soundElectricity();
     let aquiredEffect = {
       x: nMousePosX,
       y: nMousePosY + 3,
@@ -603,6 +605,7 @@ function gameRainOnClick() {
     let bClicked = detectMouse(oLightningsRain.lightnings[i]);
 
     if (bClicked) {
+      soundElectricity();
       let nLevel = oUpgrades.all.find((x) => x.name === "blue").level;
 
       let aquiredEffect = {
@@ -625,6 +628,7 @@ function gameTimeeDisplayOnClick() {
     let bClicked = detectMouse(oGameTimeeDisplay.pos[i]);
 
     if (bClicked) {
+      soundButtonClick();
       if (oGameTimeeDisplay.pos[i].active) {
         sGameStatus = "inventory";
       } else {
@@ -639,6 +643,7 @@ function gameTimeeInfoDisplayOnClick() {
     let bClicked = !oGameTimeeDisplay.pos[i].active ? detectMouse(oGameTimeeInfoDisplay.pos[i]) : false;
 
     if (bClicked) {
+      soundButtonClick();
       if (nEnergy >= oGameTimeeDisplay.pos[i].cost) {
         oGameTimeeDisplay.pos[i].active = true;
         oUpgrades.active.push({});
@@ -654,6 +659,7 @@ function gameGeneratorOnClick() {
   let bClicked = detectMouse(oGameGenerator);
 
   if (bClicked) {
+    soundButtonClick();
     if (oGameGenerator.cost <= nEnergy) {
       sGameStatus = "gen";
     } else {

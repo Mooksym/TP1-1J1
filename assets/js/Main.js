@@ -20,6 +20,41 @@ let bMuted = true;
 let nMusicVolume = 1;
 let nSoundVolume = 1;
 
+// Déclaration des différents sons dans le jeu
+// MUSIQUE D'ARRIÈRE PLAN
+let oSoundBackground = new Audio();
+oSoundBackground.src = "./assets/sounds/background.ogg";
+oSoundBackground.loop = true;
+
+// CLICK
+let oSoundButtonClick1 = new Audio();
+oSoundButtonClick1.src = "./assets/sounds/buttonClick.mp3";
+
+let oSoundButtonClick2 = new Audio();
+oSoundButtonClick2.src = "./assets/sounds/buttonClick.mp3";
+
+// ÉLECTRICITÉ
+let oSoundElectricity1 = new Audio();
+oSoundElectricity1.src = "./assets/sounds/electricity.wav";
+
+let oSoundElectricity2 = new Audio();
+oSoundElectricity2.src = "./assets/sounds/electricity.wav";
+
+let oSoundElectricity3 = new Audio();
+oSoundElectricity3.src = "./assets/sounds/electricity.wav";
+
+let oSoundElectricity4 = new Audio();
+oSoundElectricity4.src = "./assets/sounds/electricity.wav";
+
+let oSoundElectricity5 = new Audio();
+oSoundElectricity5.src = "./assets/sounds/electricity.wav";
+
+let oSoundElectricity6 = new Audio();
+oSoundElectricity6.src = "./assets/sounds/electricity.wav";
+
+let oSoundElectricity7 = new Audio();
+oSoundElectricity7.src = "./assets/sounds/electricity.wav";
+
 // Variable pour voir si la souris devrait être un pointeur
 let bPointer = false;
 
@@ -232,9 +267,11 @@ window.addEventListener("load", init);
 // FONCTION D'INITIALISATION
 // Active les fontions d'initialisations des différents scripts, ajoute les eventListeners requis, puis crée la boucle de jeu principale qui roule 60x/sec
 function init() {
+  loadPersistanceKeys();
   menuInit();
   settingsInit();
-  loadPersistanceKeys();
+  soundsUpdateVolumes();
+  oTrans = loadTranslations(lang);
   oCanvas.addEventListener("click", onClick);
   oCanvas.addEventListener("mousemove", onMouseMove);
   window.addEventListener("mousedown", onMouseDown);
@@ -319,6 +356,30 @@ function savePersistenceKeys() {
   };
 
   localStorage.setItem("timergiaPersistenceKeys", JSON.stringify(oPersistenceKeys));
+}
+
+// Fonction qui met à jour le volumes des différents éléments sonores au début de la partie et lorsque les volumes changes
+function soundsUpdateVolumes() {
+  oSoundBackground.volume = nMusicVolume;
+
+  oSoundButtonClick1.volume = nSoundVolume;
+  oSoundButtonClick2.volume = nSoundVolume;
+
+  oSoundElectricity1.volume = nSoundVolume;
+  oSoundElectricity2.volume = nSoundVolume;
+
+  if (bMuted) {
+    oSoundBackground.volume = 0;
+    oSoundButtonClick1.volume = 0;
+    oSoundButtonClick2.volume = 0;
+    oSoundElectricity1.volume = 0;
+    oSoundElectricity2.volume = 0;
+    oSoundElectricity3.volume = 0;
+    oSoundElectricity4.volume = 0;
+    oSoundElectricity5.volume = 0;
+    oSoundElectricity6.volume = 0;
+    oSoundElectricity7.volume = 0;
+  }
 }
 
 // BOUCLE GLOBALE
@@ -557,4 +618,33 @@ function smoothAnimation(variation, obj, loopTime) {
   let nOffset = (variation / 2) * (Math.cos((Math.PI / (loopTime / 2)) * obj.animTime) + 1);
 
   return nOffset;
+}
+
+//----------------------//
+// FAIRE JOUER LES SONS //
+//----------------------//
+function soundButtonClick() {
+  if (oSoundButtonClick1.paused) {
+    oSoundButtonClick1.play();
+  } else {
+    oSoundButtonClick2.play();
+  }
+}
+
+function soundElectricity() {
+  if (oSoundElectricity1.paused) {
+    oSoundElectricity1.play();
+  } else if (oSoundElectricity2.paused) {
+    oSoundElectricity2.play();
+  } else if (oSoundElectricity3.paused) {
+    oSoundElectricity3.play();
+  } else if (oSoundElectricity4.paused) {
+    oSoundElectricity4.play();
+  } else if (oSoundElectricity5.paused) {
+    oSoundElectricity5.play();
+  } else if (oSoundElectricity6.paused) {
+    oSoundElectricity6.play();
+  } else if (oSoundElectricity7.paused) {
+    oSoundElectricity7.play();
+  }
 }
